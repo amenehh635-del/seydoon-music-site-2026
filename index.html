@@ -1,12 +1,15 @@
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<!DOCTYPE html><html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SEYDOON | صیدون</title>
-
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
+<meta name="theme-color" content="#087443">
+<meta name="description" content="صیدون؛ دنیای موسیقی، جست‌وجو، پخش و دانلود آهنگ">
+<title>SEYDOON | صیدون</title><style>
+*{
+box-sizing:border-box;
+margin:0;
+padding:0;
+}
 
 :root{
 --green:#159957;
@@ -39,16 +42,30 @@ max-width:850px;
 margin:auto;
 }
 
-.logo{font-size:25px;font-weight:bold}
-.logo span{color:#c5f7d9}
+.logo{
+font-size:25px;
+font-weight:bold;
+}
+
+.logo span{
+color:#c5f7d9;
+}
 
 .hero{
 max-width:850px;
 margin:30px auto 0;
 }
 
-.hero h1{font-size:25px;margin-bottom:10px}
-.hero p{font-size:13px;opacity:.9;line-height:2}
+.hero h1{
+font-size:25px;
+margin-bottom:10px;
+}
+
+.hero p{
+font-size:13px;
+opacity:.9;
+line-height:2;
+}
 
 .search{
 max-width:850px;
@@ -65,7 +82,7 @@ font-size:14px;
 font-family:inherit;
 }
 
-main{
+#allSongsSection{
 max-width:850px;
 margin:25px auto;
 padding:0 13px;
@@ -74,6 +91,109 @@ padding:0 13px;
 .section-title{
 font-size:18px;
 margin:25px 0 14px;
+}
+
+.songs-grid{
+display:grid;
+grid-template-columns:repeat(4,minmax(0,1fr));
+gap:6px;
+}
+
+.song-tile{
+position:relative;
+display:block;
+width:100%;
+aspect-ratio:1/1;
+overflow:hidden;
+border-radius:5px;
+background:#dcece1;
+text-decoration:none;
+color:white;
+contain:paint;
+}
+
+.song-tile img{
+width:100%;
+height:100%;
+object-fit:cover;
+display:block;
+}
+
+.tile-fallback{
+position:absolute;
+inset:0;
+display:flex;
+align-items:center;
+justify-content:center;
+background:linear-gradient(135deg,#087443,#159957);
+font-size:22px;
+}
+
+.tile-overlay{
+position:absolute;
+inset:0;
+background:linear-gradient(
+to top,
+rgba(0,0,0,.85),
+rgba(0,0,0,.05) 75%
+);
+display:flex;
+flex-direction:column;
+justify-content:flex-end;
+padding:5px;
+}
+
+.tile-title{
+font-size:clamp(8px,2.4vw,13px);
+font-weight:bold;
+line-height:1.7;
+text-align:center;
+overflow-wrap:anywhere;
+}
+
+.tile-artist{
+font-size:clamp(7px,2vw,10px);
+line-height:1.5;
+text-align:center;
+overflow:hidden;
+text-overflow:ellipsis;
+white-space:nowrap;
+}
+
+.tile-category{
+position:absolute;
+top:5px;
+right:4px;
+background:#0009;
+border-radius:20px;
+padding:3px 5px;
+font-size:clamp(6px,1.8vw,9px);
+}
+
+#loadMore{
+display:block;
+width:100%;
+max-width:300px;
+margin:20px auto;
+padding:14px;
+border:0;
+border-radius:12px;
+background:var(--green);
+color:white;
+font-family:inherit;
+font-size:14px;
+cursor:pointer;
+}
+
+#loadMore:disabled{
+opacity:.6;
+cursor:wait;
+}
+
+main{
+max-width:850px;
+margin:25px auto;
+padding:0 13px;
 }
 
 .categories{
@@ -123,7 +243,10 @@ background:#e8f4ec;
 flex-shrink:0;
 }
 
-.song-details{flex:1;min-width:0}
+.song-details{
+flex:1;
+min-width:0;
+}
 
 .song-details h3{
 font-size:16px;
@@ -201,6 +324,14 @@ color:var(--muted);
 background:white;
 border-radius:15px;
 line-height:2;
+grid-column:1/-1;
+}
+
+#message{
+text-align:center;
+padding:15px;
+color:var(--dark);
+font-size:13px;
 }
 
 .modal{
@@ -223,7 +354,9 @@ border-radius:17px;
 text-align:center;
 }
 
-.modal-box h3{margin-bottom:18px}
+.modal-box h3{
+margin-bottom:18px;
+}
 
 .quality{
 display:block;
@@ -235,6 +368,11 @@ background:white;
 border-radius:10px;
 font-family:inherit;
 cursor:pointer;
+}
+
+.quality:disabled{
+opacity:.4;
+cursor:not-allowed;
 }
 
 .confirm{
@@ -249,7 +387,10 @@ font-family:inherit;
 cursor:pointer;
 }
 
-.cancel{background:#eee;color:#333}
+.cancel{
+background:#eee;
+color:#333;
+}
 
 footer{
 text-align:center;
@@ -258,75 +399,57 @@ font-size:12px;
 color:var(--muted);
 }
 
-#message{
-text-align:center;
-padding:15px;
-color:var(--dark);
-font-size:13px;
-}
-
 @media(max-width:420px){
-.cover{width:90px;height:90px}
-.song-details h3{font-size:14px}
+
+.cover{
+width:90px;
+height:90px;
 }
-</style>
-</head>
 
-<body>
+.song-details h3{
+font-size:14px;
+}
 
-<header>
-<div class="top">
+.songs-grid{
+gap:4px;
+}
+
+.tile-overlay{
+padding:3px;
+}
+
+.tile-category{
+top:3px;
+right:2px;
+padding:2px 3px;
+}
+
+}
+</style></head><body><header><div class="top">
 <div class="logo">SEY<span>DOON</span></div>
 <div>صیدون 🎵</div>
-</div>
-
-<div class="hero">
+</div><div class="hero">
 <h1>دنیای موسیقی صیدون</h1>
 <p>آهنگ‌های مورد علاقه‌ات را پیدا کن، گوش بده و دانلود کن.</p>
-</div>
-
-<div class="search">
-<input id="searchInput" type="search"
-placeholder="نام آهنگ یا خواننده را جست‌وجو کن...">
-</div>
-</header>
-
-<main>
-
-<h2 class="section-title">دسته‌بندی آهنگ‌ها</h2>
-
-<div class="categories">
-<button class="cat active" data-category="all">همه آهنگ‌ها</button>
+</div><div class="search">
+<input
+id="searchInput"
+type="search"
+placeholder="نام آهنگ یا خواننده را جست‌وجو کن..."
+>
+</div></header><section id="allSongsSection"><h2 class="section-title">🎵 همه آهنگ‌ها</h2><div id="allSongsList" class="songs-grid"></div><button id="loadMore" style="display:none">
+نمایش آهنگ‌های بیشتر
+</button></section><main><h2 class="section-title">دسته‌بندی آهنگ‌ها</h2><div class="categories"><button class="cat active" data-category="all">همه آهنگ‌ها</button>
 <button class="cat" data-category="ریمیکس">ریمیکس</button>
 <button class="cat" data-category="رپ">رپ</button>
 <button class="cat" data-category="راک">راک</button>
 <button class="cat" data-category="پاپ">پاپ</button>
-</div>
 
-<h2 class="section-title">🔥 پربازدیدترین آهنگ‌ها</h2>
-<div id="popularList"></div>
-
-<h2 class="section-title">⬇️ بیشترین دانلود</h2>
-<div id="downloadList"></div>
-
-<h2 class="section-title">🎵 جدیدترین آهنگ‌ها</h2>
-<div id="songList"></div>
-
-<div id="message">در حال دریافت آهنگ‌ها...</div>
-
-</main>
-
-<footer>
+</div><h2 class="section-title">🔥 پربازدیدترین آهنگ</h2><div id="popularList"></div><div id="message"></div></main><footer>
 SEYDOON | صیدون
 <br><br>
 دنیای موسیقی
-</footer>
-
-<div class="modal" id="downloadModal">
-<div class="modal-box">
-<h3>انتخاب کیفیت دانلود</h3>
-
-<button class="quality" id="quality128"
+</footer><div class="modal" id="downloadModal"><div class="modal-box"><h3>انتخاب کیفیت دانلود</h3><button class="quality" id="quality128"
 onclick="selectQuality('128')">کیفیت ۱۲۸</button>
 
 <button class="quality" id="quality320"
@@ -334,15 +457,11 @@ onclick="selectQuality('320')">کیفیت ۳۲۰</button>
 
 <button class="confirm" onclick="confirmDownload()">
 تأیید و دانلود
-</button>
-
-<button class="quality cancel" onclick="closeModal()">
+</button><button class="quality cancel" onclick="closeModal()">
 انصراف
-</button>
-</div>
-</div>
+</button></div>
+</div><script>
 
-<script>
 const SUPABASE_URL =
 "https://rgqggssodzovyvtcewqx.supabase.co";
 
@@ -351,72 +470,35 @@ const SUPABASE_KEY =
 
 const BUCKET = "seydoon-files";
 
+const PAGE_SIZE = 16;
+
 let songs = [];
 let currentCategory = "all";
 let selectedSong = null;
-let selectedQuality = "128";
+let selectedQuality = null;
 
-function escapeHTML(value){
-return String(value ?? "").replace(/[&<>"']/g,function(char){
-return {
-"&":"&amp;",
-"<":"&lt;",
-">":"&gt;",
-'"':"&quot;",
-"'":"&#039;"
-}[char];
-});
-}
+let currentOffset = 0;
+let hasMore = false;
+let loading = false;
+let searchTimer = null;
+let requestNumber = 0;
+
+const searchInput = document.getElementById("searchInput");
+const allSongsList = document.getElementById("allSongsList");
+const loadMoreButton = document.getElementById("loadMore");
+const message = document.getElementById("message");
 
 function publicFileUrl(value){
+
 if(!value) return "";
 
-if(value.startsWith("http")){
-return value;
-}
+if(value.startsWith("http")) return value;
 
 return SUPABASE_URL +
 "/storage/v1/object/public/" +
 BUCKET + "/" +
 value.split("/").map(encodeURIComponent).join("/");
-}
 
-async function loadSongs(){
-
-const message = document.getElementById("message");
-
-try{
-
-const response = await fetch(
-SUPABASE_URL +
-"/rest/v1/songs?select=*&order=created_at.desc",
-{
-headers:{
-"apikey":SUPABASE_KEY,
-"Authorization":"Bearer " + SUPABASE_KEY
-}
-}
-);
-
-if(!response.ok){
-throw new Error("خطا در دریافت اطلاعات");
-}
-
-songs = await response.json();
-
-renderAll();
-
-message.textContent =
-songs.length ? "" : "هنوز آهنگی در صیدون ثبت نشده است.";
-
-}catch(error){
-
-message.textContent =
-"دریافت آهنگ‌ها با مشکل روبه‌رو شد. اینترنت را بررسی کن.";
-
-console.error(error);
-
-}
 }
 
 function getCover(song){
@@ -426,6 +508,100 @@ return publicFileUrl(song.cover_url);
 function getAudio(song){
 return publicFileUrl(song.audio128_url || song.audio320_url);
 }
+
+/* ساخت آدرس درخواست */
+
+function makeSongsUrl(offset,limit){
+
+const params = new URLSearchParams();
+
+params.set("select","id,title,artist,category,cover_url,release_date,created_at");
+params.set("order","release_date.desc.nullslast,created_at.desc");
+params.set("limit",String(limit));
+params.set("offset",String(offset));
+
+if(currentCategory !== "all"){
+params.set("category","eq." + currentCategory);
+}
+
+const search = searchInput.value.trim();
+
+if(search){
+
+const safeSearch = search.replace(/[,*()]/g," ");
+
+params.set(
+"or",
+"(title.ilike.*" + safeSearch + "*,artist.ilike.*" + safeSearch + "*)"
+);
+
+}
+
+return SUPABASE_URL +
+"/rest/v1/songs?" +
+params.toString();
+
+}
+
+/* دریافت اطلاعات از سرور */
+
+async function fetchSongs(offset,limit){
+
+const response = await fetch(
+makeSongsUrl(offset,limit),
+{
+headers:{
+"apikey":SUPABASE_KEY,
+"Authorization":"Bearer " + SUPABASE_KEY
+}
+}
+);
+
+if(!response.ok){
+throw new Error("خطا در دریافت آهنگ‌ها");
+}
+
+return await response.json();
+
+}
+
+/* دریافت پربازدیدترین آهنگ به صورت جداگانه */
+
+async function loadPopular(){
+
+const params = new URLSearchParams();
+
+params.set("select","*");
+params.set("order","play_count.desc");
+params.set("limit","1");
+
+try{
+
+const response = await fetch(
+SUPABASE_URL + "/rest/v1/songs?" + params.toString(),
+{
+headers:{
+"apikey":SUPABASE_KEY,
+"Authorization":"Bearer " + SUPABASE_KEY
+}
+}
+);
+
+if(!response.ok) return;
+
+const popular = await response.json();
+
+renderPopular(popular);
+
+}catch(error){
+
+console.error("Popular error:",error);
+
+}
+
+}
+
+/* کارت پربازدیدترین */
 
 function createCard(song){
 
@@ -440,9 +616,11 @@ card.innerHTML = `
 <div class="song-info">
 
 <img class="cover"
-src="${escapeHTML(cover)}"
-onerror="this.style.display='none'"
-alt="کاور">
+src="${cover}"
+loading="lazy"
+decoding="async"
+alt="کاور"
+onerror="this.style.display='none'">
 
 <div class="song-details">
 
@@ -459,7 +637,7 @@ ${escapeHTML(song.category || "موسیقی")}
 
 ${audio ? `
 <audio controls preload="none"
-src="${escapeHTML(audio)}"></audio>
+src="${audio}"></audio>
 ` : ""}
 
 <div class="actions">
@@ -485,80 +663,213 @@ href="song.html?id=${encodeURIComponent(song.id)}">
 <span>▶ ${Number(song.play_count || 0)} بازدید</span>
 <span>⬇ ${Number(song.download_count || 0)} دانلود</span>
 </div>
+
 `;
 
 return card;
-}
-
-function scrollToPlayer(button){
-
-const audio = button.closest(".song-card").querySelector("audio");
-
-if(!audio){
-alert("فایل صوتی موجود نیست.");
-return;
-}
-
-audio.scrollIntoView({behavior:"smooth",block:"center"});
-audio.play();
 
 }
 
-function renderList(elementId,list){
+function escapeHTML(value){
 
-const element = document.getElementById(elementId);
+return String(value ?? "").replace(/[&<>"']/g,char=>({
+
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#039;"
+
+})[char]);
+
+}
+
+/* نمایش پربازدیدترین */
+
+function renderPopular(list){
+
+const element = document.getElementById("popularList");
+
 element.innerHTML = "";
 
 if(!list.length){
+
 element.innerHTML =
-'<div class="empty">آهنگی برای نمایش وجود ندارد.</div>';
+'<div class="empty">هنوز آهنگی ثبت نشده است.</div>';
+
 return;
+
 }
 
-list.forEach(song=>{
-element.appendChild(createCard(song));
+element.appendChild(createCard(list[0]));
+
+}
+
+/* ساخت قاب مربعی */
+
+function createSongTile(song){
+
+const link = document.createElement("a");
+
+link.className = "song-tile";
+link.href = "song.html?id=" + encodeURIComponent(song.id);
+
+const fallback = document.createElement("div");
+fallback.className = "tile-fallback";
+fallback.textContent = "🎵";
+
+const cover = getCover(song);
+
+if(cover){
+
+const image = document.createElement("img");
+
+image.src = cover;
+image.alt = song.title || "کاور آهنگ";
+image.loading = "lazy";
+image.decoding = "async";
+
+image.onerror = function(){
+this.remove();
+};
+
+link.appendChild(image);
+
+}
+
+const overlay = document.createElement("div");
+overlay.className = "tile-overlay";
+
+const title = document.createElement("div");
+title.className = "tile-title";
+title.textContent = song.title || "بدون نام";
+
+const artist = document.createElement("div");
+artist.className = "tile-artist";
+artist.textContent = song.artist || "خواننده نامشخص";
+
+const category = document.createElement("span");
+category.className = "tile-category";
+category.textContent = song.category || "موسیقی";
+
+link.appendChild(fallback);
+
+overlay.appendChild(title);
+overlay.appendChild(artist);
+
+link.appendChild(overlay);
+link.appendChild(category);
+
+return link;
+
+}
+
+/* دریافت مرحله‌ای آهنگ‌ها */
+
+async function loadPage(reset=false){
+
+if(loading) return;
+
+if(!reset && !hasMore) return;
+
+if(reset){
+
+currentOffset = 0;
+songs = [];
+allSongsList.innerHTML = "";
+hasMore = true;
+
+}
+
+loading = true;
+
+const thisRequest = ++requestNumber;
+
+loadMoreButton.disabled = true;
+loadMoreButton.textContent = "در حال دریافت...";
+
+if(reset){
+message.textContent = "در حال دریافت آهنگ‌ها...";
+}
+
+try{
+
+const result = await fetchSongs(
+currentOffset,
+PAGE_SIZE + 1
+);
+
+if(thisRequest !== requestNumber) return;
+
+const pageSongs = result.slice(0,PAGE_SIZE);
+
+hasMore = result.length > PAGE_SIZE;
+
+songs = songs.concat(pageSongs);
+
+pageSongs.forEach(song=>{
+
+allSongsList.appendChild(createSongTile(song));
+
 });
 
-}
+currentOffset += pageSongs.length;
 
-function renderAll(){
+if(hasMore){
 
-const search =
-document.getElementById("searchInput").value.trim().toLowerCase();
+loadMoreButton.style.display = "block";
+loadMoreButton.disabled = false;
+loadMoreButton.textContent = "نمایش آهنگ‌های بیشتر";
 
-let filtered = songs.filter(song=>{
+}else{
 
-const matchesCategory =
-currentCategory === "all" ||
-song.category === currentCategory;
-
-const text =
-(song.title || "") + " " + (song.artist || "");
-
-const matchesSearch =
-text.toLowerCase().includes(search);
-
-return matchesCategory && matchesSearch;
-
-});
-
-renderList("songList",filtered);
-
-const popular = [...filtered].sort(
-(a,b)=>(b.play_count||0)-(a.play_count||0)
-).slice(0,5);
-
-const downloaded = [...filtered].sort(
-(a,b)=>(b.download_count||0)-(a.download_count||0)
-).slice(0,5);
-
-renderList("popularList",popular);
-renderList("downloadList",downloaded);
+loadMoreButton.style.display = "none";
 
 }
 
-document.getElementById("searchInput")
-.addEventListener("input",renderAll);
+if(songs.length === 0){
+
+message.textContent =
+"آهنگی برای نمایش وجود ندارد.";
+
+}else{
+
+message.textContent = "";
+
+}
+
+}catch(error){
+
+console.error(error);
+
+message.textContent =
+"دریافت آهنگ‌ها با مشکل روبه‌رو شد. دوباره تلاش کن.";
+
+loadMoreButton.style.display = "block";
+loadMoreButton.disabled = false;
+loadMoreButton.textContent = "تلاش دوباره";
+
+hasMore = true;
+
+}finally{
+
+loading = false;
+
+}
+
+}
+
+/* تغییر دسته‌بندی و جست‌وجو */
+
+function resetAndLoad(){
+
+requestNumber++;
+
+loading = false;
+
+loadPage(true);
+
+}
 
 document.querySelectorAll(".cat").forEach(button=>{
 
@@ -571,17 +882,76 @@ button.classList.add("active");
 
 currentCategory = button.dataset.category;
 
-renderAll();
+resetAndLoad();
 
 });
 
 });
+
+/* جست‌وجوی با تأخیر برای کاهش درخواست‌ها */
+
+searchInput.addEventListener("input",()=>{
+
+clearTimeout(searchTimer);
+
+searchTimer = setTimeout(()=>{
+
+resetAndLoad();
+
+},350);
+
+});
+
+/* نمایش آهنگ‌های بیشتر */
+
+loadMoreButton.addEventListener("click",()=>{
+
+if(loadMoreButton.textContent === "تلاش دوباره"){
+resetAndLoad();
+return;
+}
+
+loadPage();
+
+});
+
+/* پخش آهنگ */
+
+function scrollToPlayer(button){
+
+const audio =
+button.closest(".song-card").querySelector("audio");
+
+if(!audio){
+
+alert("فایل صوتی موجود نیست.");
+return;
+
+}
+
+audio.scrollIntoView({
+behavior:"smooth",
+block:"center"
+});
+
+audio.play();
+
+}
+
+/* دانلود */
 
 function openDownload(id){
 
 selectedSong = songs.find(song=>Number(song.id)===id);
 
-if(!selectedSong) return;
+/* اگر آهنگ در صفحه‌های قبلی نباشد، دریافت اطلاعات لازم است */
+
+if(!selectedSong){
+
+alert("برای دانلود این آهنگ، از صفحه اختصاصی آن اقدام کن.");
+return;
+
+}
 
 selectedQuality = null;
 
@@ -591,7 +961,10 @@ document.getElementById("quality128").disabled =
 document.getElementById("quality320").disabled =
 !selectedSong.audio320_url;
 
-document.getElementById("downloadModal").style.display="flex";
+document.getElementById("quality128").style.borderColor = "#dce9df";
+document.getElementById("quality320").style.borderColor = "#dce9df";
+
+document.getElementById("downloadModal").style.display = "flex";
 
 }
 
@@ -600,6 +973,7 @@ function selectQuality(quality){
 if(!selectedSong) return;
 
 if(quality==="128" && !selectedSong.audio128_url) return;
+
 if(quality==="320" && !selectedSong.audio320_url) return;
 
 selectedQuality = quality;
@@ -613,15 +987,19 @@ quality==="320" ? "#159957" : "#dce9df";
 }
 
 function closeModal(){
-document.getElementById("downloadModal").style.display="none";
+
+document.getElementById("downloadModal").style.display = "none";
 selectedSong = null;
+
 }
 
 function confirmDownload(){
 
 if(!selectedSong || !selectedQuality){
+
 alert("ابتدا کیفیت دانلود را انتخاب کن.");
 return;
+
 }
 
 const file =
@@ -630,14 +1008,15 @@ selectedQuality === "320"
 : selectedSong.audio128_url;
 
 if(!file){
+
 alert("این کیفیت برای این آهنگ موجود نیست.");
 return;
+
 }
 
-const url = publicFileUrl(file);
-
 const link = document.createElement("a");
-link.href = url;
+
+link.href = publicFileUrl(file);
 link.download = "";
 link.target = "_blank";
 
@@ -649,8 +1028,10 @@ closeModal();
 
 }
 
-loadSongs();
-</script>
+/* شروع سایت */
 
-</body>
+loadPopular();
+loadPage(true);
+
+</script></body>
 </html>
