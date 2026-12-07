@@ -1,4 +1,4 @@
-DOCTYPE html><html lang="fa" dir="rtl">
+<!DOCTYPE html><html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -38,33 +38,14 @@ max-width:850px;
 margin:auto;
 }
 
-.logo{
-font-size:25px;
-font-weight:bold;
-}
-
+.logo{font-size:25px;font-weight:bold}
 .logo span{color:#c5f7d9}
 
-.hero{
-max-width:850px;
-margin:30px auto 0;
-}
+.hero{max-width:850px;margin:30px auto 0}
+.hero h1{font-size:25px;margin-bottom:10px}
+.hero p{font-size:13px;opacity:.9;line-height:2}
 
-.hero h1{
-font-size:25px;
-margin-bottom:10px;
-}
-
-.hero p{
-font-size:13px;
-opacity:.9;
-line-height:2;
-}
-
-.search{
-max-width:850px;
-margin:22px auto 0;
-}
+.search{max-width:850px;margin:22px auto 0}
 
 .search input{
 width:100%;
@@ -93,6 +74,21 @@ margin:25px 0 14px;
 display:grid;
 grid-template-columns:repeat(4,minmax(0,1fr));
 gap:7px;
+width:100%;
+}
+
+/* نمایش افقی کارت‌های نتایج جست‌وجو */
+.songs-grid.list-view{
+display:grid;
+grid-template-columns:minmax(0,1fr);
+gap:12px;
+width:100%;
+}
+
+.songs-grid.list-view .song-card{
+grid-column:1/-1;
+width:100%;
+min-width:0;
 }
 
 .song-tile{
@@ -194,18 +190,23 @@ border-color:var(--green);
 }
 
 .song-card{
+display:block;
+width:100%;
+min-width:0;
 background:white;
 border-radius:17px;
 padding:15px;
-margin-bottom:15px;
+margin-bottom:0;
 box-shadow:0 3px 13px #0000000a;
 border:1px solid #edf3ee;
+overflow:hidden;
 }
 
 .song-info{
 display:flex;
 gap:14px;
 align-items:center;
+min-width:0;
 }
 
 .cover{
@@ -244,7 +245,9 @@ border-radius:20px;
 }
 
 audio{
+display:block;
 width:100%;
+max-width:100%;
 margin-top:15px;
 height:42px;
 }
@@ -253,10 +256,12 @@ height:42px;
 display:flex;
 gap:9px;
 margin-top:12px;
+width:100%;
 }
 
 .actions button,.actions a{
 flex:1;
+min-width:0;
 padding:12px 8px;
 border:0;
 border-radius:10px;
@@ -378,6 +383,7 @@ color:var(--muted);
 .tile-category{top:3px;right:3px;padding:2px 4px}
 .actions{gap:6px}
 .actions button,.actions a{font-size:11px;padding:11px 5px}
+.song-card{padding:12px}
 }
 </style></head><body><header>
 <div class="top">
@@ -408,8 +414,7 @@ color:var(--muted);
 <h2 class="section-title" id="otherSongsTitle">🎧 سایر آهنگ‌ها</h2>
 <div id="otherSongsList" class="songs-grid"></div>
 <button id="loadMore" style="display:none">نمایش آهنگ‌های بیشتر</button>
-</section><div id="message"></div>
-</main><footer>
+</section><div id="message"></div></main><footer>
 SEYDOON | صیدون
 <br><br>
 دنیای موسیقی
@@ -488,25 +493,21 @@ params.set("or","(title.ilike.*"+safeSearch+"*,artist.ilike.*"+safeSearch+"*)");
 return SUPABASE_URL+"/rest/v1/songs?"+params.toString();
 }
 
-/* دریافت آهنگ‌ها از Supabase */
-
 async function fetchSongs(offset,limit,options={}){
 const response=await fetch(makeSongsUrl(offset,limit,options),{
-headers:{
-"apikey":SUPABASE_KEY
-}
+headers:{"apikey":SUPABASE_KEY}
 });
 
 if(!response.ok){
 const errorText=await response.text();
 console.error("Supabase error:",response.status,errorText);
-throw new Error("خطا در دریافت آهنگ‌ها: "+response.status+" "+errorText);
+throw new Error("خطا در دریافت آهنگ‌ها: "+response.status);
 }
 
 return await response.json();
 }
 
-/* کارت آهنگ محبوب */
+/* کارت آهنگ */
 
 function createCard(song){
 const card=document.createElement("div");
@@ -542,7 +543,7 @@ ${audio?`<audio controls preload="none" src="${escapeHTML(audio)}"></audio>`:""}
 return card;
 }
 
-/* مربع آهنگ با عکس کاور */
+/* کارت مربعی جدیدترین آهنگ */
 
 function createSongTile(song){
 const link=document.createElement("a");
@@ -647,7 +648,7 @@ latestList.innerHTML='<div class="empty">هنوز آهنگی ثبت نشده ا�
 }
 }
 
-/* سایر آهنگ‌ها */
+/* سایر آهنگ‌های صفحه اصلی */
 
 async function loadHomeSongs(reset=false){
 if(loading)return;
@@ -657,6 +658,7 @@ if(reset){
 currentOffset=LATEST_COUNT;
 songs=[];
 otherSongsList.innerHTML="";
+otherSongsList.classList.remove("list-view");
 hasMore=true;
 }
 
@@ -702,7 +704,7 @@ message.textContent="";
 
 }catch(error){
 console.error(error);
-message.textContent="دریافت آهنگ‌ها با مشکل روبه‌رو شد. جزئیات خطا در کنسول ثبت شده است.";
+message.textContent="دریافت آهنگ‌ها با مشکل روبه‌رو شد. دوباره تلاش کن.";
 loadMoreButton.style.display="block";
 loadMoreButton.disabled=false;
 loadMoreButton.textContent="تلاش دوباره";
@@ -712,7 +714,7 @@ loading=false;
 }
 }
 
-/* جست‌وجو و دسته‌بندی */
+/* نتایج جست‌وجو و دسته‌بندی */
 
 async function loadFilteredSongs(reset=false){
 if(loading)return;
@@ -722,6 +724,7 @@ if(reset){
 currentOffset=0;
 songs=[];
 otherSongsList.innerHTML="";
+otherSongsList.classList.add("list-view");
 hasMore=true;
 }
 
@@ -774,6 +777,8 @@ hasMore=true;
 loading=false;
 }
 }
+
+/* مدیریت جست‌وجو و دسته‌بندی */
 
 function resetAndLoad(){
 requestNumber++;
@@ -942,4 +947,4 @@ message.textContent="بارگذاری آهنگ‌ها با مشکل روبه‌�
 
 startSite();
 </script></body>
-</html
+  </html>
