@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEYDOON | صیدون</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+--green:#159957;
+--dark:#087443;
+--light:#e9f8ef;
+--bg:#f5faf6;
+--white:#fff;
+--text:#17251c;
+--muted:#718078;
+}
+
+body{
+font-family:Tahoma,Arial,sans-serif;
+background:var(--bg);
+color:var(--text);
+}
+
+header{
+background:linear-gradient(135deg,#087443,#159957);
+color:white;
+padding:25px 18px 30px;
+border-radius:0 0 25px 25px;
+}
+
+.top{
+display:flex;
+justify-content:space-between;
+align-items:center;
+max-width:850px;
+margin:auto;
+}
+
+.logo{font-size:25px;font-weight:bold}
+.logo span{color:#c5f7d9}
+
+.hero{
+max-width:850px;
+margin:30px auto 0;
+}
+
+.hero h1{font-size:25px;margin-bottom:10px}
+.hero p{font-size:13px;opacity:.9;line-height:2}
+
+.search{
+max-width:850px;
+margin:22px auto 0;
+}
+
+.search input{
+width:100%;
+padding:15px;
+border:0;
+border-radius:12px;
+outline:none;
+font-size:14px;
+font-family:inherit;
+}
+
+main{
+max-width:850px;
+margin:25px auto;
+padding:0 13px;
+}
+
+.section-title{
+font-size:18px;
+margin:25px 0 14px;
+}
+
+.categories{
+display:flex;
+gap:8px;
+overflow-x:auto;
+padding-bottom:8px;
+}
+
+.cat{
+border:1px solid #d7e9dd;
+background:white;
+padding:10px 17px;
+border-radius:30px;
+white-space:nowrap;
+font-family:inherit;
+cursor:pointer;
+}
+
+.cat.active{
+background:var(--green);
+color:white;
+border-color:var(--green);
+}
+
+.song-card{
+background:white;
+border-radius:17px;
+padding:15px;
+margin-bottom:15px;
+box-shadow:0 3px 13px #0000000a;
+border:1px solid #edf3ee;
+}
+
+.song-info{
+display:flex;
+gap:14px;
+align-items:center;
+}
+
+.cover{
+width:105px;
+height:105px;
+border-radius:12px;
+object-fit:cover;
+background:#e8f4ec;
+flex-shrink:0;
+}
+
+.song-details{flex:1;min-width:0}
+
+.song-details h3{
+font-size:16px;
+margin-bottom:9px;
+overflow-wrap:anywhere;
+}
+
+.song-details p{
+font-size:12px;
+color:var(--muted);
+margin-bottom:7px;
+}
+
+.badge{
+display:inline-block;
+font-size:11px;
+background:var(--light);
+color:var(--dark);
+padding:5px 9px;
+border-radius:20px;
+}
+
+audio{
+width:100%;
+margin-top:15px;
+height:42px;
+}
+
+.actions{
+display:flex;
+gap:9px;
+margin-top:12px;
+}
+
+.actions button,
+.actions a{
+flex:1;
+padding:12px 8px;
+border:0;
+border-radius:10px;
+font-family:inherit;
+cursor:pointer;
+font-size:13px;
+text-align:center;
+text-decoration:none;
+}
+
+.play-btn{
+background:var(--light);
+color:var(--dark);
+}
+
+.download-btn{
+background:var(--green);
+color:white;
+}
+
+.detail-btn{
+background:#e8f0ff;
+color:#2456a6;
+}
+
+.stats{
+display:flex;
+gap:15px;
+font-size:11px;
+color:var(--muted);
+margin-top:12px;
+}
+
+.empty{
+text-align:center;
+padding:35px 15px;
+color:var(--muted);
+background:white;
+border-radius:15px;
+line-height:2;
+}
+
+.modal{
+display:none;
+position:fixed;
+inset:0;
+background:#0009;
+z-index:10;
+align-items:center;
+justify-content:center;
+padding:20px;
+}
+
+.modal-box{
+background:white;
+width:100%;
+max-width:350px;
+padding:22px;
+border-radius:17px;
+text-align:center;
+}
+
+.modal-box h3{margin-bottom:18px}
+
+.quality{
+display:block;
+width:100%;
+padding:14px;
+margin:9px 0;
+border:1px solid #dce9df;
+background:white;
+border-radius:10px;
+font-family:inherit;
+cursor:pointer;
+}
+
+.confirm{
+background:var(--green);
+color:white;
+border:0;
+width:100%;
+padding:14px;
+border-radius:10px;
+margin-top:12px;
+font-family:inherit;
+cursor:pointer;
+}
+
+.cancel{background:#eee;color:#333}
+
+footer{
+text-align:center;
+padding:25px;
+font-size:12px;
+color:var(--muted);
+}
+
+#message{
+text-align:center;
+padding:15px;
+color:var(--dark);
+font-size:13px;
+}
+
+@media(max-width:420px){
+.cover{width:90px;height:90px}
+.song-details h3{font-size:14px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="top">
+<div class="logo">SEY<span>DOON</span></div>
+<div>صیدون 🎵</div>
+</div>
+
+<div class="hero">
+<h1>دنیای موسیقی صیدون</h1>
+<p>آهنگ‌های مورد علاقه‌ات را پیدا کن، گوش بده و دانلود کن.</p>
+</div>
+
+<div class="search">
+<input id="searchInput" type="search"
+placeholder="نام آهنگ یا خواننده را جست‌وجو کن...">
+</div>
+</header>
+
+<main>
+
+<h2 class="section-title">دسته‌بندی آهنگ‌ها</h2>
+
+<div class="categories">
+<button class="cat active" data-category="all">همه آهنگ‌ها</button>
+<button class="cat" data-category="ریمیکس">ریمیکس</button>
+<button class="cat" data-category="رپ">رپ</button>
+<button class="cat" data-category="راک">راک</button>
+<button class="cat" data-category="پاپ">پاپ</button>
+</div>
+
+<h2 class="section-title">🔥 پربازدیدترین آهنگ‌ها</h2>
+<div id="popularList"></div>
+
+<h2 class="section-title">⬇️ بیشترین دانلود</h2>
+<div id="downloadList"></div>
+
+<h2 class="section-title">🎵 جدیدترین آهنگ‌ها</h2>
+<div id="songList"></div>
+
+<div id="message">در حال دریافت آهنگ‌ها...</div>
+
+</main>
+
+<footer>
+SEYDOON | صیدون
+<br><br>
+دنیای موسیقی
+</footer>
+
+<div class="modal" id="downloadModal">
+<div class="modal-box">
+<h3>انتخاب کیفیت دانلود</h3>
+
+<button class="quality" id="quality128"
+onclick="selectQuality('128')">کیفیت ۱۲۸</button>
+
+<button class="quality" id="quality320"
+onclick="selectQuality('320')">کیفیت ۳۲۰</button>
+
+<button class="confirm" onclick="confirmDownload()">
+تأیید و دانلود
+</button>
+
+<button class="quality cancel" onclick="closeModal()">
+انصراف
+</button>
+</div>
+</div>
+
+<script>
+const SUPABASE_URL =
+"https://rgqggssodzovyvtcewqx.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_KpA0tqIhebhJbvB0r-u7cg_Ka7OiHCF";
+
+const BUCKET = "seydoon-files";
+
+let songs = [];
+let currentCategory = "all";
+let selectedSong = null;
+let selectedQuality = "128";
+
+function escapeHTML(value){
+return String(value ?? "").replace(/[&<>"']/g,function(char){
+return {
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#039;"
+}[char];
+});
+}
+
+function publicFileUrl(value){
+if(!value) return "";
+
+if(value.startsWith("http")){
+return value;
+}
+
+return SUPABASE_URL +
+"/storage/v1/object/public/" +
+BUCKET + "/" +
+value.split("/").map(encodeURIComponent).join("/");
+}
+
+async function loadSongs(){
+
+const message = document.getElementById("message");
+
+try{
+
+const response = await fetch(
+SUPABASE_URL +
+"/rest/v1/songs?select=*&order=created_at.desc",
+{
+headers:{
+"apikey":SUPABASE_KEY,
+"Authorization":"Bearer " + SUPABASE_KEY
+}
+}
+);
+
+if(!response.ok){
+throw new Error("خطا در دریافت اطلاعات");
+}
+
+songs = await response.json();
+
+renderAll();
+
+message.textContent =
+songs.length ? "" : "هنوز آهنگی در صیدون ثبت نشده است.";
+
+}catch(error){
+
+message.textContent =
+"دریافت آهنگ‌ها با مشکل روبه‌رو شد. اینترنت را بررسی کن.";
+
+console.error(error);
+
+}
+}
+
+function getCover(song){
+return publicFileUrl(song.cover_url);
+}
+
+function getAudio(song){
+return publicFileUrl(song.audio128_url || song.audio320_url);
+}
+
+function createCard(song){
+
+const card = document.createElement("div");
+card.className = "song-card";
+
+const cover = getCover(song);
+const audio = getAudio(song);
+
+card.innerHTML = `
+
+<div class="song-info">
+
+<img class="cover"
+src="${escapeHTML(cover)}"
+onerror="this.style.display='none'"
+alt="کاور">
+
+<div class="song-details">
+
+<h3>${escapeHTML(song.title || "بدون نام")}</h3>
+
+<p>${escapeHTML(song.artist || "خواننده نامشخص")}</p>
+
+<span class="badge">
+${escapeHTML(song.category || "موسیقی")}
+</span>
+
+</div>
+</div>
+
+${audio ? `
+<audio controls preload="none"
+src="${escapeHTML(audio)}"></audio>
+` : ""}
+
+<div class="actions">
+
+<button class="play-btn"
+onclick="scrollToPlayer(this)">
+پخش آهنگ
+</button>
+
+<button class="download-btn"
+onclick="openDownload(${Number(song.id)})">
+دانلود آهنگ
+</button>
+
+<a class="detail-btn"
+href="song.html?id=${encodeURIComponent(song.id)}">
+صفحه اختصاصی آهنگ
+</a>
+
+</div>
+
+<div class="stats">
+<span>▶ ${Number(song.play_count || 0)} بازدید</span>
+<span>⬇ ${Number(song.download_count || 0)} دانلود</span>
+</div>
+`;
+
+return card;
+}
+
+function scrollToPlayer(button){
+
+const audio = button.closest(".song-card").querySelector("audio");
+
+if(!audio){
+alert("فایل صوتی موجود نیست.");
+return;
+}
+
+audio.scrollIntoView({behavior:"smooth",block:"center"});
+audio.play();
+
+}
+
+function renderList(elementId,list){
+
+const element = document.getElementById(elementId);
+element.innerHTML = "";
+
+if(!list.length){
+element.innerHTML =
+'<div class="empty">آهنگی برای نمایش وجود ندارد.</div>';
+return;
+}
+
+list.forEach(song=>{
+element.appendChild(createCard(song));
+});
+
+}
+
+function renderAll(){
+
+const search =
+document.getElementById("searchInput").value.trim().toLowerCase();
+
+let filtered = songs.filter(song=>{
+
+const matchesCategory =
+currentCategory === "all" ||
+song.category === currentCategory;
+
+const text =
+(song.title || "") + " " + (song.artist || "");
+
+const matchesSearch =
+text.toLowerCase().includes(search);
+
+return matchesCategory && matchesSearch;
+
+});
+
+renderList("songList",filtered);
+
+const popular = [...filtered].sort(
+(a,b)=>(b.play_count||0)-(a.play_count||0)
+).slice(0,5);
+
+const downloaded = [...filtered].sort(
+(a,b)=>(b.download_count||0)-(a.download_count||0)
+).slice(0,5);
+
+renderList("popularList",popular);
+renderList("downloadList",downloaded);
+
+}
+
+document.getElementById("searchInput")
+.addEventListener("input",renderAll);
+
+document.querySelectorAll(".cat").forEach(button=>{
+
+button.addEventListener("click",()=>{
+
+document.querySelectorAll(".cat")
+.forEach(item=>item.classList.remove("active"));
+
+button.classList.add("active");
+
+currentCategory = button.dataset.category;
+
+renderAll();
+
+});
+
+});
+
+function openDownload(id){
+
+selectedSong = songs.find(song=>Number(song.id)===id);
+
+if(!selectedSong) return;
+
+selectedQuality = null;
+
+document.getElementById("quality128").disabled =
+!selectedSong.audio128_url;
+
+document.getElementById("quality320").disabled =
+!selectedSong.audio320_url;
+
+document.getElementById("downloadModal").style.display="flex";
+
+}
+
+function selectQuality(quality){
+
+if(!selectedSong) return;
+
+if(quality==="128" && !selectedSong.audio128_url) return;
+if(quality==="320" && !selectedSong.audio320_url) return;
+
+selectedQuality = quality;
+
+document.getElementById("quality128").style.borderColor =
+quality==="128" ? "#159957" : "#dce9df";
+
+document.getElementById("quality320").style.borderColor =
+quality==="320" ? "#159957" : "#dce9df";
+
+}
+
+function closeModal(){
+document.getElementById("downloadModal").style.display="none";
+selectedSong = null;
+}
+
+function confirmDownload(){
+
+if(!selectedSong || !selectedQuality){
+alert("ابتدا کیفیت دانلود را انتخاب کن.");
+return;
+}
+
+const file =
+selectedQuality === "320"
+? selectedSong.audio320_url
+: selectedSong.audio128_url;
+
+if(!file){
+alert("این کیفیت برای این آهنگ موجود نیست.");
+return;
+}
+
+const url = publicFileUrl(file);
+
+const link = document.createElement("a");
+link.href = url;
+link.download = "";
+link.target = "_blank";
+
+document.body.appendChild(link);
+link.click();
+link.remove();
+
+closeModal();
+
+}
+
+loadSongs();
+</script>
+
+</body>
+</html>
