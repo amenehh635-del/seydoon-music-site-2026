@@ -1,0 +1,576 @@
+<!DOCTYPE html><html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مدیریت صیدون</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+--green:#159957;
+--dark:#087443;
+--light:#e9f8ef;
+--bg:#f5faf7;
+}
+
+body{
+font-family:Tahoma,Arial,sans-serif;
+background:var(--bg);
+color:#222;
+padding:15px;
+}
+
+.container{max-width:750px;margin:auto}
+
+header{
+background:linear-gradient(135deg,#159957,#087443);
+color:white;
+padding:25px;
+border-radius:18px;
+margin-bottom:20px;
+text-align:center;
+}
+
+header h1{font-size:25px;margin-bottom:8px}
+header p{font-size:13px}
+
+.card{
+background:white;
+padding:20px;
+border-radius:15px;
+margin-bottom:18px;
+box-shadow:0 3px 15px #0000000b;
+}
+
+h2{
+font-size:18px;
+margin-bottom:18px;
+color:var(--dark);
+}
+
+label{
+display:block;
+font-size:13px;
+margin-bottom:8px;
+margin-top:15px;
+font-weight:bold;
+}
+
+input,select,textarea{
+width:100%;
+padding:13px;
+border:1px solid #ddd;
+border-radius:10px;
+font-family:inherit;
+font-size:14px;
+background:white;
+}
+
+textarea{min-height:85px;resize:vertical}
+
+input:focus,select:focus,textarea:focus{
+outline:none;
+border-color:var(--green);
+}
+
+button{
+border:0;
+border-radius:10px;
+padding:13px 18px;
+font-family:inherit;
+font-size:14px;
+cursor:pointer;
+}
+
+.main-btn{
+width:100%;
+background:var(--green);
+color:white;
+margin-top:20px;
+font-weight:bold;
+}
+
+.main-btn:disabled{opacity:.6;cursor:wait}
+
+.logout-btn{
+background:white;
+color:#087443;
+margin-top:12px;
+}
+
+.message{
+padding:12px;
+border-radius:9px;
+margin-top:15px;
+font-size:13px;
+display:none;
+line-height:1.8;
+}
+
+.success{background:#e5f8eb;color:#087443}
+.error{background:#ffe9e9;color:#b42318}
+
+.song{
+border:1px solid #eee;
+padding:14px;
+border-radius:12px;
+margin-top:12px;
+display:flex;
+gap:12px;
+align-items:center;
+}
+
+.song img{
+width:65px;
+height:65px;
+border-radius:9px;
+object-fit:cover;
+background:#eee;
+}
+
+.song-info{flex:1;min-width:0}
+.song-info h3{font-size:14px;margin-bottom:7px}
+.song-info p{font-size:12px;color:#777;line-height:1.8}
+
+.hidden{display:none!important}
+
+.note{
+font-size:12px;
+color:#777;
+line-height:1.9;
+margin-top:10px;
+}
+
+hr{
+border:0;
+border-top:1px solid #eee;
+margin:18px 0;
+}
+</style></head><body><div class="container"><header>
+<h1>مدیریت صیدون</h1>
+<p>پنل اختصاصی مدیریت موسیقی SEYDOON</p>
+<button class="logout-btn hidden" id="logoutBtn">خروج از حساب</button>
+</header><div class="card" id="loginSection"><h2>ورود مدیر</h2><label>ایمیل</label>
+<input type="email" id="email" placeholder="ایمیل حساب مدیریت">
+
+<label>رمز عبور</label>
+<input type="password" id="password" placeholder="رمز عبور">
+
+<button class="main-btn" id="loginBtn">ورود به پنل مدیریت</button>
+
+<div class="message" id="loginMessage"></div><p class="note">
+این بخش فقط برای مدیر سایت است. اطلاعات ورود خودت را در اختیار دیگران قرار نده.
+</p></div><div id="adminSection" class="hidden"><div class="card"><h2>ثبت آهنگ جدید</h2><form id="songForm"><label>نام آهنگ</label>
+<input type="text" id="title" required placeholder="نام آهنگ">
+
+<label>نام خواننده</label>
+<input type="text" id="artist" required placeholder="نام خواننده">
+
+<label>دسته‌بندی آهنگ</label>
+<select id="category" required>
+
+<option value="">انتخاب دسته‌بندی</option>
+<option value="ریمیکس">ریمیکس</option>
+<option value="رپ">رپ</option>
+<option value="راک">راک</option>
+<option value="پاپ">پاپ</option>
+</select><label>تاریخ انتشار</label>
+<input type="date" id="releaseDate">
+
+<label>توضیحات آهنگ</label>
+
+<textarea id="description" placeholder="توضیحات کوتاه درباره آهنگ"></textarea><hr><h2>تصویر و فایل آهنگ</h2><label>تصویر کاور آهنگ</label>
+<input type="file" id="cover" accept="image/*">
+
+<p class="note">حداکثر حجم عکس: ۲ مگابایت</p><label>فایل آهنگ کیفیت ۱۲۸</label>
+<input type="file" id="audio128" accept="audio/*">
+
+<p class="note">حداکثر حجم: ۵۰ مگابایت</p><label>فایل آهنگ کیفیت ۳۲۰</label>
+<input type="file" id="audio320" accept="audio/*">
+
+<p class="note">حداکثر حجم: ۵۰ مگابایت</p><button type="submit" class="main-btn" id="saveBtn">
+ثبت آهنگ در صیدون
+</button><div class="message" id="uploadMessage"></div></form>
+</div><div class="card">
+<h2>آهنگ‌های ثبت‌شده</h2>
+<div id="songList">در حال دریافت آهنگ‌ها...</div>
+</div></div>
+</div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+
+const SUPABASE_URL =
+"https://rgqggssodzovyvtcewqx.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_KpA0tqIhebhJbvB0r-u7cg_Ka7OiHCF";
+
+const ADMIN_ID =
+"9eda5b5b-be11-4cbe-9881-f11dcfb431e2";
+
+const BUCKET = "seydoon-files";
+
+const client = window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_KEY
+);
+
+const loginSection = document.getElementById("loginSection");
+const adminSection = document.getElementById("adminSection");
+const loginMessage = document.getElementById("loginMessage");
+const uploadMessage = document.getElementById("uploadMessage");
+const loginBtn = document.getElementById("loginBtn");
+const saveBtn = document.getElementById("saveBtn");
+const logoutBtn = document.getElementById("logoutBtn");
+
+function showMessage(element,text,type){
+element.textContent = text;
+element.className = "message " + type;
+element.style.display = "block";
+}
+
+function escapeHTML(value){
+return String(value ?? "").replace(/[&<>"']/g,function(char){
+return {
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#039;"
+}[char];
+});
+}
+
+async function checkLogin(){
+
+const {data,error} = await client.auth.getSession();
+
+if(error){
+showMessage(loginMessage,error.message,"error");
+return;
+}
+
+if(data.session){
+
+if(data.session.user.id !== ADMIN_ID){
+
+await client.auth.signOut();
+
+showMessage(
+loginMessage,
+"این حساب اجازه ورود به پنل مدیریت را ندارد.",
+"error"
+);
+
+return;
+}
+
+showAdmin();
+}
+}
+
+function showAdmin(){
+
+loginSection.classList.add("hidden");
+adminSection.classList.remove("hidden");
+logoutBtn.classList.remove("hidden");
+
+loadSongs();
+}
+
+loginBtn.addEventListener("click",async function(){
+
+const email = document.getElementById("email").value.trim();
+const password = document.getElementById("password").value;
+
+if(!email || !password){
+showMessage(loginMessage,"ایمیل و رمز عبور را وارد کن.","error");
+return;
+}
+
+loginBtn.disabled = true;
+loginBtn.textContent = "در حال ورود...";
+
+const {data,error} = await client.auth.signInWithPassword({
+email:email,
+password:password
+});
+
+loginBtn.disabled = false;
+loginBtn.textContent = "ورود به پنل مدیریت";
+
+if(error){
+showMessage(loginMessage,"ورود ناموفق بود: "+error.message,"error");
+return;
+}
+
+if(data.user.id !== ADMIN_ID){
+
+await client.auth.signOut();
+
+showMessage(
+loginMessage,
+"این حساب اجازه ورود به پنل را ندارد.",
+"error"
+);
+
+return;
+}
+
+showMessage(loginMessage,"ورود موفقیت‌آمیز بود.","success");
+
+showAdmin();
+
+});
+
+logoutBtn.addEventListener("click",async function(){
+
+await client.auth.signOut();
+
+adminSection.classList.add("hidden");
+loginSection.classList.remove("hidden");
+logoutBtn.classList.add("hidden");
+
+document.getElementById("password").value = "";
+
+showMessage(loginMessage,"از حساب خارج شدی.","success");
+
+});
+
+function safeFileName(name){
+return name.replace(/[^a-zA-Z0-9._-]/g,"_");
+}
+
+async function uploadFile(file,folder){
+
+if(!file) return null;
+
+const path =
+folder + "/" + Date.now() + "-" + safeFileName(file.name);
+
+const {data,error} = await client.storage
+.from(BUCKET)
+.upload(path,file,{
+upsert:false,
+contentType:file.type || "application/octet-stream"
+});
+
+if(error) throw error;
+
+const {data:publicData} = client.storage
+.from(BUCKET)
+.getPublicUrl(data.path);
+
+return publicData.publicUrl;
+
+}
+
+document.getElementById("songForm").addEventListener(
+"submit",
+async function(event){
+
+event.preventDefault();
+
+const title = document.getElementById("title").value.trim();
+const artist = document.getElementById("artist").value.trim();
+const category = document.getElementById("category").value;
+const description = document.getElementById("description").value.trim();
+const releaseDate = document.getElementById("releaseDate").value;
+
+const cover = document.getElementById("cover").files[0];
+const audio128 = document.getElementById("audio128").files[0];
+const audio320 = document.getElementById("audio320").files[0];
+
+if(!audio128 && !audio320){
+
+showMessage(
+uploadMessage,
+"حداقل یکی از فایل‌های کیفیت ۱۲۸ یا ۳۲۰ را انتخاب کن.",
+"error"
+);
+
+return;
+}
+
+if(cover && cover.size > 2 * 1024 * 1024){
+showMessage(uploadMessage,"حجم تصویر نباید بیشتر از ۲ مگابایت باشد.","error");
+return;
+}
+
+if(audio128 && audio128.size > 50 * 1024 * 1024){
+showMessage(uploadMessage,"حجم فایل کیفیت ۱۲۸ نباید بیشتر از ۵۰ مگابایت باشد.","error");
+return;
+}
+
+if(audio320 && audio320.size > 50 * 1024 * 1024){
+showMessage(uploadMessage,"حجم فایل کیفیت ۳۲۰ نباید بیشتر از ۵۰ مگابایت باشد.","error");
+return;
+}
+
+saveBtn.disabled = true;
+saveBtn.textContent = "در حال بارگذاری...";
+
+try{
+
+const {data:sessionData,error:sessionError} =
+await client.auth.getUser();
+
+if(
+sessionError ||
+!sessionData.user ||
+sessionData.user.id !== ADMIN_ID
+){
+throw new Error("نشست مدیریت معتبر نیست. دوباره وارد شو.");
+}
+
+showMessage(
+uploadMessage,
+"در حال بارگذاری تصویر و فایل‌های آهنگ...",
+"success"
+);
+
+let coverURL = null;
+
+if(cover){
+coverURL = await uploadFile(cover,"covers");
+}
+
+let audio128URL = null;
+
+if(audio128){
+audio128URL = await uploadFile(audio128,"audio");
+}
+
+let audio320URL = null;
+
+if(audio320){
+audio320URL = await uploadFile(audio320,"audio");
+}
+
+const totalSize =
+(cover ? cover.size : 0) +
+(audio128 ? audio128.size : 0) +
+(audio320 ? audio320.size : 0);
+
+const fileSize =
+(totalSize / (1024 * 1024)).toFixed(2) + " MB";
+
+const songData = {
+
+title:title,
+artist:artist,
+category:category,
+description:description,
+
+cover_url:coverURL,
+audio128_url:audio128URL,
+audio320_url:audio320URL,
+
+release_date:releaseDate || null,
+
+quality:
+audio128 && audio320 ? "128 و 320" :
+audio128 ? "128" : "320",
+
+play_count:0,
+download_count:0,
+file_size:fileSize
+
+};
+
+const {error} = await client
+.from("songs")
+.insert([songData]);
+
+if(error) throw error;
+
+showMessage(
+uploadMessage,
+"آهنگ با موفقیت در صیدون ثبت شد!",
+"success"
+);
+
+document.getElementById("songForm").reset();
+
+await loadSongs();
+
+}catch(error){
+
+showMessage(
+uploadMessage,
+"خطا در ثبت آهنگ: " + error.message,
+"error"
+);
+
+}
+
+saveBtn.disabled = false;
+saveBtn.textContent = "ثبت آهنگ در صیدون";
+
+});
+
+async function loadSongs(){
+
+const list = document.getElementById("songList");
+
+list.innerHTML = "در حال دریافت آهنگ‌ها...";
+
+const {data,error} = await client
+.from("songs")
+.select("*")
+.order("created_at",{ascending:false});
+
+if(error){
+
+list.innerHTML =
+"خطا در دریافت آهنگ‌ها: " + escapeHTML(error.message);
+
+return;
+}
+
+if(!data || data.length === 0){
+
+list.innerHTML = "هنوز آهنگی ثبت نشده است.";
+
+return;
+}
+
+list.innerHTML = "";
+
+data.forEach(function(song){
+
+const div = document.createElement("div");
+
+div.className = "song";
+
+const image = song.cover_url
+? escapeHTML(song.cover_url)
+: "";
+
+div.innerHTML = `
+
+<img src="${image}" alt="کاور">
+
+<div class="song-info">
+
+<h3>${escapeHTML(song.title)}</h3>
+
+<p>
+خواننده: ${escapeHTML(song.artist)}
+<br>
+دسته‌بندی: ${escapeHTML(song.category)}
+<br>
+تعداد دانلود: ${Number(song.download_count) || 0}
+</p>
+
+</div>
+
+`;
+
+list.appendChild(div);
+
+});
+
+}
+
+checkLogin();
+
+</script></body>
+  </html>
