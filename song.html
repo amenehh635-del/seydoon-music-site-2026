@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>آهنگ | SEYDOON</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+--green:#159957;
+--dark:#087443;
+--light:#e9f8ef;
+--bg:#f5faf7;
+--text:#17251d;
+--muted:#718078;
+}
+
+body{
+font-family:Tahoma,Arial,sans-serif;
+background:var(--bg);
+color:var(--text);
+line-height:2;
+}
+
+header{
+background:linear-gradient(135deg,#159957,#087443);
+color:white;
+padding:20px;
+}
+
+.header-inner{
+max-width:750px;
+margin:auto;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.logo{font-size:22px;font-weight:bold}
+
+.back{
+color:white;
+text-decoration:none;
+background:#ffffff25;
+padding:7px 13px;
+border-radius:9px;
+font-size:13px;
+}
+
+.container{
+max-width:750px;
+margin:25px auto;
+padding:0 15px;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:18px;
+box-shadow:0 4px 18px #0000000b;
+}
+
+.cover{
+width:100%;
+max-height:350px;
+object-fit:cover;
+border-radius:13px;
+background:var(--light);
+}
+
+h1{
+font-size:23px;
+margin-top:18px;
+}
+
+.artist{
+color:var(--muted);
+font-size:15px;
+}
+
+.badge{
+display:inline-block;
+background:var(--light);
+color:var(--dark);
+padding:4px 13px;
+border-radius:20px;
+font-size:12px;
+margin:12px 0;
+}
+
+audio{
+width:100%;
+margin:18px 0;
+}
+
+.description{
+font-size:14px;
+color:#526158;
+margin:15px 0;
+white-space:pre-wrap;
+}
+
+.quality-box{
+background:#f5faf7;
+padding:17px;
+border-radius:12px;
+margin-top:15px;
+}
+
+.quality-box h3{
+font-size:16px;
+margin-bottom:12px;
+}
+
+.quality{
+width:100%;
+padding:13px;
+border:1px solid #dce9e0;
+background:white;
+border-radius:10px;
+margin:6px 0;
+font-family:inherit;
+font-size:14px;
+color:var(--dark);
+}
+
+.quality:disabled{
+opacity:.4;
+}
+
+.download{
+width:100%;
+padding:14px;
+background:var(--green);
+color:white;
+border:0;
+border-radius:10px;
+font-family:inherit;
+font-size:15px;
+margin-top:12px;
+}
+
+.download:disabled{
+opacity:.4;
+}
+
+.message{
+text-align:center;
+padding:35px 15px;
+background:white;
+border-radius:15px;
+line-height:2;
+}
+
+footer{
+text-align:center;
+padding:25px;
+color:var(--muted);
+font-size:12px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="header-inner">
+<div class="logo">SEYDOON | صیدون</div>
+<a class="back" href="index.html">بازگشت به سایت</a>
+</div>
+</header>
+
+<main class="container">
+
+<div id="songContent" class="message">
+در حال دریافت اطلاعات آهنگ...
+</div>
+
+</main>
+
+<footer>
+SEYDOON | دنیای موسیقی
+</footer>
+
+<script>
+
+const SUPABASE_URL =
+"https://rgqggssodzovyvtcewqx.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_KpA0tqIhebhJbvB0r-u7cg_Ka7OiHCF";
+
+const BUCKET = "seydoon-files";
+
+const songContent = document.getElementById("songContent");
+
+let currentSong = null;
+let selectedQuality = "128";
+
+function escapeHTML(value){
+return String(value ?? "").replace(/[&<>"']/g,char=>({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#039;"
+}[char]));
+}
+
+function publicFileUrl(value){
+
+if(!value) return "";
+
+if(value.startsWith("http")){
+return value;
+}
+
+return SUPABASE_URL +
+"/storage/v1/object/public/" +
+BUCKET + "/" +
+value.split("/").map(encodeURIComponent).join("/");
+
+}
+
+async function loadSong(){
+
+const params = new URLSearchParams(location.search);
+const id = params.get("id");
+
+if(!id){
+songContent.textContent = "شناسه آهنگ مشخص نیست.";
+return;
+}
+
+try{
+
+const response = await fetch(
+SUPABASE_URL +
+"/rest/v1/songs?select=*&id=eq." +
+encodeURIComponent(id) +
+"&limit=1",
+{
+headers:{
+"apikey":SUPABASE_KEY,
+"Authorization":"Bearer " + SUPABASE_KEY
+}
+}
+);
+
+if(!response.ok){
+throw new Error("دریافت اطلاعات آهنگ ناموفق بود.");
+}
+
+const data = await response.json();
+
+if(!data.length){
+songContent.textContent = "این آهنگ پیدا نشد.";
+return;
+}
+
+currentSong = data[0];
+
+renderSong();
+
+}catch(error){
+
+songContent.textContent =
+"ارتباط با صیدون برقرار نشد. اینترنت را بررسی کن.";
+
+console.error(error);
+
+}
+
+}
+
+function renderSong(){
+
+const song = currentSong;
+
+const cover = publicFileUrl(song.cover_url);
+
+const audio = publicFileUrl(
+song.audio128_url || song.audio320_url
+);
+
+songContent.className = "card";
+
+songContent.innerHTML = `
+
+${cover ? `
+<img class="cover"
+src="${escapeHTML(cover)}"
+alt="تصویر آهنگ"
+onerror="this.style.display='none'">
+` : ""}
+
+<h1>${escapeHTML(song.title || "بدون نام")}</h1>
+
+<p class="artist">
+${escapeHTML(song.artist || "خواننده نامشخص")}
+</p>
+
+<span class="badge">
+${escapeHTML(song.category || "موسیقی")}
+</span>
+
+${audio ? `
+<audio controls preload="metadata" src="${escapeHTML(audio)}"></audio>
+` : `
+<p>فایل صوتی برای این آهنگ ثبت نشده است.</p>
+`}
+
+${song.description ? `
+<div class="description">
+${escapeHTML(song.description)}
+</div>
+` : ""}
+
+<div class="quality-box">
+
+<h3>دانلود آهنگ</h3>
+
+<button class="quality"
+id="quality128"
+onclick="chooseQuality('128')">
+کیفیت ۱۲۸
+</button>
+
+<button class="quality"
+id="quality320"
+onclick="chooseQuality('320')">
+کیفیت ۳۲۰
+</button>
+
+<button class="download"
+id="downloadButton"
+onclick="downloadSong()">
+دانلود آهنگ
+</button>
+
+</div>
+
+`;
+
+const has128 = !!song.audio128_url;
+const has320 = !!song.audio320_url;
+
+document.getElementById("quality128").disabled = !has128;
+document.getElementById("quality320").disabled = !has320;
+
+if(!has128 && has320){
+selectedQuality = "320";
+}else{
+selectedQuality = "128";
+}
+
+updateQualityButtons();
+
+}
+
+function chooseQuality(quality){
+
+if(!currentSong) return;
+
+if(quality === "128" && !currentSong.audio128_url) return;
+if(quality === "320" && !currentSong.audio320_url) return;
+
+selectedQuality = quality;
+
+updateQualityButtons();
+
+}
+
+function updateQualityButtons(){
+
+const b128 = document.getElementById("quality128");
+const b320 = document.getElementById("quality320");
+
+if(!b128 || !b320) return;
+
+b128.style.borderColor =
+selectedQuality === "128" ? "#159957" : "#dce9e0";
+
+b320.style.borderColor =
+selectedQuality === "320" ? "#159957" : "#dce9e0";
+
+}
+
+function downloadSong(){
+
+if(!currentSong) return;
+
+const file =
+selectedQuality === "128"
+? currentSong.audio128_url
+: currentSong.audio320_url;
+
+if(!file){
+
+alert("این کیفیت برای آهنگ موجود نیست.");
+return;
+
+}
+
+const url = new URL(publicFileUrl(file));
+
+url.searchParams.set(
+"download",
+(currentSong.title || "seydoon-song") +
+"-" + selectedQuality + ".mp3"
+);
+
+const link = document.createElement("a");
+
+link.href = url.toString();
+link.target = "_blank";
+link.rel = "noopener";
+
+document.body.appendChild(link);
+link.click();
+link.remove();
+
+}
+
+loadSong();
+
+</script>
+
+</body>
+</html>
