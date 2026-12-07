@@ -122,16 +122,16 @@ margin:6px 0;
 font-family:inherit;
 font-size:14px;
 color:var(--dark);
+cursor:pointer;
 }
 
 .quality:disabled{
 opacity:.4;
 }
 
-.download{
+.download,.share{
 width:100%;
 padding:14px;
-background:var(--green);
 color:white;
 border:0;
 border-radius:10px;
@@ -141,11 +141,19 @@ margin-top:12px;
 cursor:pointer;
 }
 
-.download:disabled{
+.download{
+background:var(--green);
+}
+
+.share{
+background:#2463a5;
+}
+
+.download:disabled,.share:disabled{
 opacity:.4;
 }
 
-/* آهنگ های دیگر در بالای صفحه */
+/* آهنگ های دیگر */
 
 .related-section{
 margin-bottom:22px;
@@ -291,7 +299,10 @@ font-size:20px;
 <div class="logo">SEYDOON | صیدون</div>
 <a class="back" href="index.html">بازگشت به سایت</a>
 </div>
-</header><main class="container"><!-- آهنگ های دیگر در بالای صفحه --><section id="relatedSection" class="related-section" style="display:none"><h2 class="related-title">🎵 آهنگ‌های دیگر صیدون</h2><div id="relatedSongs" class="related-grid"></div></section><!-- مشخصات آهنگ اصلی --><div id="songContent" class="message">
+</header><main class="container"><section id="relatedSection" class="related-section" style="display:none">
+<h2 class="related-title">🎵 آهنگ‌های دیگر صیدون</h2>
+<div id="relatedSongs" class="related-grid"></div>
+</section><div id="songContent" class="message">
 در حال دریافت اطلاعات آهنگ...
 </div></main><footer>
 SEYDOON | دنیای موسیقی
@@ -337,7 +348,7 @@ value.split("/").map(encodeURIComponent).join("/");
 
 }
 
-/* دریافت اطلاعات آهنگ اصلی */
+/* دریافت اطلاعات آهنگ */
 
 async function loadSong(){
 
@@ -392,7 +403,7 @@ console.error(error);
 
 }
 
-/* نمایش آهنگ اصلی */
+/* نمایش آهنگ */
 
 function renderSong(){
 
@@ -457,6 +468,12 @@ onclick="chooseQuality('320')">
 id="downloadButton"
 onclick="downloadSong()">
 دانلود آهنگ
+</button>
+
+<button class="share"
+id="shareButton"
+onclick="shareSong()">
+↗ اشتراک‌گذاری آهنگ
 </button>
 
 </div>
@@ -544,6 +561,68 @@ link.rel = "noopener";
 document.body.appendChild(link);
 link.click();
 link.remove();
+
+}
+
+/* اشتراک گذاری آهنگ */
+
+async function shareSong(){
+
+if(!currentSong) return;
+
+const shareData = {
+title: (currentSong.title || "آهنگ") + " | SEYDOON",
+text: "این آهنگ را در صیدون گوش بده 🎵",
+url: window.location.href
+};
+
+try{
+
+if(navigator.share){
+
+await navigator.share(shareData);
+
+}else if(navigator.clipboard && window.isSecureContext){
+
+await navigator.clipboard.writeText(shareData.url);
+
+alert("لینک آهنگ کپی شد. حالا می‌توانی آن را ارسال کنی.");
+
+}else{
+
+const textArea = document.createElement("textarea");
+
+textArea.value = shareData.url;
+textArea.style.position = "fixed";
+textArea.style.opacity = "0";
+
+document.body.appendChild(textArea);
+
+textArea.select();
+
+const copied = document.execCommand("copy");
+
+textArea.remove();
+
+if(copied){
+alert("لینک آهنگ کپی شد. حالا می‌توانی آن را ارسال کنی.");
+}else{
+prompt("لینک آهنگ را کپی کن:",shareData.url);
+}
+
+}
+
+}catch(error){
+
+if(error.name === "AbortError"){
+return;
+}
+
+console.error("Share error:",error);
+
+prompt("برای اشتراک‌گذاری، این لینک را کپی کن:",shareData.url);
+
+}
 
 }
 
