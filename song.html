@@ -1,11 +1,9 @@
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<!DOCTYPE html><html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>آهنگ | SEYDOON</title>
-
-<style>
+<meta name="theme-color" content="#087443">
+<title>آهنگ | SEYDOON</title><style>
 *{box-sizing:border-box;margin:0;padding:0}
 
 :root{
@@ -140,10 +138,104 @@ border-radius:10px;
 font-family:inherit;
 font-size:15px;
 margin-top:12px;
+cursor:pointer;
 }
 
 .download:disabled{
 opacity:.4;
+}
+
+/* آهنگ های دیگر در بالای صفحه */
+
+.related-section{
+margin-bottom:22px;
+background:white;
+padding:17px 12px;
+border-radius:16px;
+box-shadow:0 4px 18px #00000008;
+}
+
+.related-title{
+font-size:18px;
+margin-bottom:15px;
+}
+
+.related-grid{
+display:grid;
+grid-template-columns:repeat(4,minmax(0,1fr));
+gap:8px;
+}
+
+.related-tile{
+position:relative;
+display:block;
+width:100%;
+aspect-ratio:1/1;
+overflow:hidden;
+border-radius:7px;
+background:#dcece1;
+text-decoration:none;
+color:white;
+}
+
+.related-tile img{
+position:absolute;
+inset:0;
+width:100%;
+height:100%;
+object-fit:cover;
+display:block;
+}
+
+.related-fallback{
+position:absolute;
+inset:0;
+display:flex;
+align-items:center;
+justify-content:center;
+background:linear-gradient(135deg,#087443,#159957);
+font-size:25px;
+}
+
+.related-overlay{
+position:absolute;
+inset:0;
+display:flex;
+flex-direction:column;
+justify-content:flex-end;
+padding:5px;
+background:linear-gradient(
+to top,
+rgba(0,0,0,.88),
+rgba(0,0,0,.03) 80%
+);
+}
+
+.related-name{
+font-size:clamp(8px,2.4vw,13px);
+font-weight:bold;
+line-height:1.6;
+text-align:center;
+overflow-wrap:anywhere;
+}
+
+.related-artist{
+font-size:clamp(7px,2vw,10px);
+line-height:1.5;
+text-align:center;
+white-space:nowrap;
+overflow:hidden;
+text-overflow:ellipsis;
+}
+
+.related-category{
+position:absolute;
+top:5px;
+right:5px;
+background:#0009;
+border-radius:20px;
+padding:2px 6px;
+font-size:clamp(6px,1.8vw,9px);
 }
 
 .message{
@@ -161,31 +253,49 @@ color:var(--muted);
 font-size:12px;
 }
 
-</style>
-</head>
+@media(max-width:420px){
 
-<body>
+.container{
+padding:0 10px;
+}
 
-<header>
+.card{
+padding:15px;
+}
+
+.related-section{
+padding:13px 8px;
+}
+
+.related-grid{
+gap:5px;
+}
+
+.related-overlay{
+padding:3px;
+}
+
+.related-category{
+top:3px;
+right:3px;
+padding:2px 4px;
+}
+
+h1{
+font-size:20px;
+}
+
+}
+</style></head><body><header>
 <div class="header-inner">
 <div class="logo">SEYDOON | صیدون</div>
 <a class="back" href="index.html">بازگشت به سایت</a>
 </div>
-</header>
-
-<main class="container">
-
-<div id="songContent" class="message">
+</header><main class="container"><!-- آهنگ های دیگر در بالای صفحه --><section id="relatedSection" class="related-section" style="display:none"><h2 class="related-title">🎵 آهنگ‌های دیگر صیدون</h2><div id="relatedSongs" class="related-grid"></div></section><!-- مشخصات آهنگ اصلی --><div id="songContent" class="message">
 در حال دریافت اطلاعات آهنگ...
-</div>
-
-</main>
-
-<footer>
+</div></main><footer>
 SEYDOON | دنیای موسیقی
-</footer>
-
-<script>
+</footer><script>
 
 const SUPABASE_URL =
 "https://rgqggssodzovyvtcewqx.supabase.co";
@@ -196,6 +306,8 @@ const SUPABASE_KEY =
 const BUCKET = "seydoon-files";
 
 const songContent = document.getElementById("songContent");
+const relatedSection = document.getElementById("relatedSection");
+const relatedSongs = document.getElementById("relatedSongs");
 
 let currentSong = null;
 let selectedQuality = "128";
@@ -224,6 +336,8 @@ BUCKET + "/" +
 value.split("/").map(encodeURIComponent).join("/");
 
 }
+
+/* دریافت اطلاعات آهنگ اصلی */
 
 async function loadSong(){
 
@@ -265,6 +379,8 @@ currentSong = data[0];
 
 renderSong();
 
+loadRelatedSongs();
+
 }catch(error){
 
 songContent.textContent =
@@ -275,6 +391,8 @@ console.error(error);
 }
 
 }
+
+/* نمایش آهنگ اصلی */
 
 function renderSong(){
 
@@ -361,6 +479,8 @@ updateQualityButtons();
 
 }
 
+/* انتخاب کیفیت */
+
 function chooseQuality(quality){
 
 if(!currentSong) return;
@@ -388,6 +508,8 @@ b320.style.borderColor =
 selectedQuality === "320" ? "#159957" : "#dce9e0";
 
 }
+
+/* دانلود آهنگ */
 
 function downloadSong(){
 
@@ -425,9 +547,135 @@ link.remove();
 
 }
 
+/* دریافت آهنگ های دیگر */
+
+async function loadRelatedSongs(){
+
+try{
+
+const params = new URLSearchParams();
+
+params.set(
+"select",
+"id,title,artist,category,cover_url,created_at,release_date"
+);
+
+params.set("id","neq." + currentSong.id);
+
+params.set(
+"order",
+"release_date.desc.nullslast,created_at.desc"
+);
+
+params.set("limit","20");
+
+const response = await fetch(
+SUPABASE_URL + "/rest/v1/songs?" + params.toString(),
+{
+headers:{
+"apikey":SUPABASE_KEY,
+"Authorization":"Bearer " + SUPABASE_KEY
+}
+}
+);
+
+if(!response.ok){
+throw new Error("دریافت آهنگ های دیگر ناموفق بود.");
+}
+
+const data = await response.json();
+
+if(!data.length){
+relatedSection.style.display = "none";
+return;
+}
+
+relatedSongs.innerHTML = "";
+
+data.forEach(song=>{
+relatedSongs.appendChild(createRelatedTile(song));
+});
+
+relatedSection.style.display = "block";
+
+}catch(error){
+
+console.error("Related songs error:",error);
+relatedSection.style.display = "none";
+
+}
+
+}
+
+/* ساخت مربع آهنگ */
+
+function createRelatedTile(song){
+
+const link = document.createElement("a");
+
+link.className = "related-tile";
+
+link.href =
+"song.html?id=" + encodeURIComponent(song.id);
+
+const fallback = document.createElement("div");
+
+fallback.className = "related-fallback";
+fallback.textContent = "🎵";
+
+link.appendChild(fallback);
+
+const cover = publicFileUrl(song.cover_url);
+
+if(cover){
+
+const image = document.createElement("img");
+
+image.src = cover;
+image.alt = song.title || "کاور آهنگ";
+image.loading = "lazy";
+image.decoding = "async";
+
+image.onerror = function(){
+this.remove();
+};
+
+link.appendChild(image);
+
+}
+
+const overlay = document.createElement("div");
+
+overlay.className = "related-overlay";
+
+const title = document.createElement("div");
+
+title.className = "related-name";
+title.textContent = song.title || "بدون نام";
+
+const artist = document.createElement("div");
+
+artist.className = "related-artist";
+artist.textContent = song.artist || "خواننده نامشخص";
+
+overlay.appendChild(title);
+overlay.appendChild(artist);
+
+const category = document.createElement("span");
+
+category.className = "related-category";
+category.textContent = song.category || "موسیقی";
+
+link.appendChild(overlay);
+link.appendChild(category);
+
+return link;
+
+}
+
+/* شروع صفحه */
+
 loadSong();
 
-</script>
-
-</body>
+</script></body>
 </html>
