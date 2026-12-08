@@ -357,6 +357,8 @@ font-family:inherit;
 cursor:pointer;
 }
 
+.confirm:disabled{opacity:.6;cursor:wait}
+
 .cancel{background:#eee;color:#333}
 
 footer{
@@ -889,7 +891,10 @@ selectedSong=null;
 selectedQuality=null;
 }
 
-function confirmDownload(){
+/* دانلود مستقیم فایل */
+
+async function confirmDownload(){
+
 if(!selectedSong||!selectedQuality){
 alert("ابتدا کیفیت دانلود را انتخاب کن.");
 return;
@@ -904,16 +909,51 @@ alert("این کیفیت برای این آهنگ موجود نیست.");
 return;
 }
 
+const button=document.querySelector(".confirm");
+const songTitle=selectedSong.title||"seydoon-song";
+const quality=selectedQuality;
+
+button.disabled=true;
+button.textContent="در حال آماده‌سازی دانلود...";
+
+try{
+
+const response=await fetch(publicFileUrl(file));
+
+if(!response.ok){
+throw new Error("دانلود فایل ناموفق بود.");
+}
+
+const blob=await response.blob();
+const url=URL.createObjectURL(blob);
+
 const link=document.createElement("a");
-link.href=publicFileUrl(file);
-link.download="";
-link.target="_blank";
+link.href=url;
+link.download=songTitle+"-"+quality+".mp3";
 
 document.body.appendChild(link);
 link.click();
 link.remove();
 
+setTimeout(()=>{
+URL.revokeObjectURL(url);
+},60000);
+
 closeModal();
+
+}catch(error){
+
+console.error("Download error:",error);
+
+alert("دانلود مستقیم انجام نشد. لطفاً دوباره تلاش کن.");
+
+}finally{
+
+button.disabled=false;
+button.textContent="تأیید و دانلود";
+
+}
+
 }
 
 /* شروع سایت */
@@ -932,5 +972,6 @@ message.textContent="بارگذاری آهنگ‌ها با مشکل روبه‌�
 }
 
 startSite();
+
 </script></body>
 </html>
