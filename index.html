@@ -522,16 +522,24 @@ card.innerHTML=`
 ${audio?`<audio controls preload="none" src="${escapeHTML(audio)}"></audio>`:""}
 
 <div class="actions">
-<button class="play-btn" onclick="scrollToPlayer(this)">پخش آهنگ</button>
-<button class="download-btn" onclick="openDownload(${Number(song.id)})">دانلود آهنگ</button>
+<button class="play-btn">پخش آهنگ</button>
+<button class="download-btn">دانلود آهنگ</button>
 <a class="detail-btn" href="song.html?id=${encodeURIComponent(song.id)}">صفحه اختصاصی</a>
 </div>
 `;
 
+card.querySelector(".play-btn").addEventListener("click",function(){
+scrollToPlayer(this);
+});
+
+card.querySelector(".download-btn").addEventListener("click",function(){
+openDownload(song);
+});
+
 return card;
 }
 
-/* کارت مربعی جدیدترین آهنگ */
+/* کارت مربعی آهنگ */
 
 function createSongTile(song){
 const link=document.createElement("a");
@@ -702,7 +710,7 @@ loading=false;
 }
 }
 
-/* نتایج جست‌وجو و دسته‌بندی */
+/* جست‌وجو و دسته‌بندی */
 
 async function loadFilteredSongs(reset=false){
 if(loading)return;
@@ -832,37 +840,16 @@ audio.scrollIntoView({behavior:"smooth",block:"center"});
 audio.play();
 }
 
-/* دانلود آهنگ */
+/* باز کردن پنجره دانلود */
 
-async function openDownload(id){
-selectedSong=songs.find(song=>Number(song.id)===id);
+function openDownload(song){
 
-if(!selectedSong&&popularSong&&Number(popularSong.id)===id){
-selectedSong=popularSong;
-}
-
-if(!selectedSong){
-try{
-const response=await fetch(
-SUPABASE_URL+"/rest/v1/songs?id=eq."+id+"&select=id,title,audio128_url,audio320_url",
-{headers:{"apikey":SUPABASE_KEY}}
-);
-
-if(!response.ok)throw new Error();
-
-const result=await response.json();
-selectedSong=result[0];
-}catch(error){
-alert("دریافت اطلاعات دانلود با مشکل روبه‌رو شد.");
-return;
-}
-}
-
-if(!selectedSong){
+if(!song){
 alert("اطلاعات این آهنگ پیدا نشد.");
 return;
 }
 
+selectedSong=song;
 selectedQuality=null;
 
 document.getElementById("quality128").disabled=!selectedSong.audio128_url;
@@ -874,16 +861,32 @@ document.getElementById("quality320").style.borderColor="#dce9df";
 document.getElementById("downloadModal").style.display="flex";
 }
 
+/* انتخاب کیفیت */
+
 function selectQuality(quality){
+
 if(!selectedSong)return;
-if(quality==="128"&&!selectedSong.audio128_url)return;
-if(quality==="320"&&!selectedSong.audio320_url)return;
+
+if(quality==="128"&&!selectedSong.audio128_url){
+alert("کیفیت ۱۲۸ برای این آهنگ موجود نیست.");
+return;
+}
+
+if(quality==="320"&&!selectedSong.audio320_url){
+alert("کیفیت ۳۲۰ برای این آهنگ موجود نیست.");
+return;
+}
 
 selectedQuality=quality;
 
-document.getElementById("quality128").style.borderColor=quality==="128"?"#159957":"#dce9df";
-document.getElementById("quality320").style.borderColor=quality==="320"?"#159957":"#dce9df";
+document.getElementById("quality128").style.borderColor=
+quality==="128"?"#159957":"#dce9df";
+
+document.getElementById("quality320").style.borderColor=
+quality==="320"?"#159957":"#dce9df";
 }
+
+/* بستن پنجره */
 
 function closeModal(){
 document.getElementById("downloadModal").style.display="none";
@@ -891,7 +894,7 @@ selectedSong=null;
 selectedQuality=null;
 }
 
-/* دانلود مستقیم فایل */
+/* دانلود مستقیم */
 
 async function confirmDownload(){
 
@@ -910,8 +913,6 @@ return;
 }
 
 const button=document.querySelector(".confirm");
-const songTitle=selectedSong.title||"seydoon-song";
-const quality=selectedQuality;
 
 button.disabled=true;
 button.textContent="در حال آماده‌سازی دانلود...";
@@ -921,15 +922,23 @@ try{
 const response=await fetch(publicFileUrl(file));
 
 if(!response.ok){
-throw new Error("دانلود فایل ناموفق بود.");
+throw new Error("خطا در دریافت فایل از سرور");
 }
 
 const blob=await response.blob();
+
+if(!blob.size){
+throw new Error("فایل دریافتی خالی است");
+}
+
 const url=URL.createObjectURL(blob);
 
 const link=document.createElement("a");
+const safeTitle=(selectedSong.title||"seydoon-song")
+.replace(/[\\/:*?"<>|]/g,"-");
+
 link.href=url;
-link.download=songTitle+"-"+quality+".mp3";
+link.download=safeTitle+"-"+selectedQuality+".mp3";
 
 document.body.appendChild(link);
 link.click();
@@ -945,7 +954,7 @@ closeModal();
 
 console.error("Download error:",error);
 
-alert("دانلود مستقیم انجام نشد. لطفاً دوباره تلاش کن.");
+alert("دانلود مستقیم انجام نشد. ممکن است دسترسی مرورگر به فایل یا تنظیمات سرور محدودیت ایجاد کرده باشد.");
 
 }finally{
 
@@ -959,6 +968,7 @@ button.textContent="تأیید و دانلود";
 /* شروع سایت */
 
 async function startSite(){
+
 message.textContent="در حال دریافت آهنگ‌ها...";
 
 try{
@@ -969,6 +979,7 @@ await loadHomeSongs(true);
 console.error("Site loading error:",error);
 message.textContent="بارگذاری آهنگ‌ها با مشکل روبه‌رو شد. لطفاً دوباره تلاش کن.";
 }
+
 }
 
 startSite();
