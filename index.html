@@ -77,7 +77,6 @@ gap:7px;
 width:100%;
 }
 
-/* نمایش افقی کارت‌های نتایج جست‌وجو */
 .songs-grid.list-view{
 display:grid;
 grid-template-columns:minmax(0,1fr);
@@ -276,14 +275,6 @@ text-decoration:none;
 .download-btn{background:var(--green);color:white}
 .detail-btn{background:#e8f0ff;color:#2456a6}
 
-.stats{
-display:flex;
-gap:15px;
-font-size:11px;
-color:var(--muted);
-margin-top:12px;
-}
-
 #loadMore{
 display:block;
 width:100%;
@@ -474,7 +465,7 @@ return String(value??"").replace(/[&<>"']/g,char=>({
 function makeSongsUrl(offset,limit,options={}){
 const params=new URLSearchParams();
 
-params.set("select","id,title,artist,category,description,cover_url,audio128_url,audio320_url,release_date,created_at,play_count,download_count");
+params.set("select","id,title,artist,category,description,cover_url,audio128_url,audio320_url,release_date,created_at");
 params.set("order","release_date.desc.nullslast,created_at.desc");
 params.set("limit",String(limit));
 params.set("offset",String(offset));
@@ -532,11 +523,6 @@ ${audio?`<audio controls preload="none" src="${escapeHTML(audio)}"></audio>`:""}
 <button class="play-btn" onclick="scrollToPlayer(this)">پخش آهنگ</button>
 <button class="download-btn" onclick="openDownload(${Number(song.id)})">دانلود آهنگ</button>
 <a class="detail-btn" href="song.html?id=${encodeURIComponent(song.id)}">صفحه اختصاصی</a>
-</div>
-
-<div class="stats">
-<span>▶ ${Number(song.play_count||0)} بازدید</span>
-<span>⬇ ${Number(song.download_count||0)} دانلود</span>
 </div>
 `;
 
@@ -947,4 +933,4 @@ message.textContent="بارگذاری آهنگ‌ها با مشکل روبه‌�
 
 startSite();
 </script></body>
-  </html>
+</html>
