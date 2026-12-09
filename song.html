@@ -3,10 +3,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#087443">
-<meta name="description" content="آهنگ را در صیدون گوش بده و با کیفیت ۱۲۸ یا ۳۲۰ دانلود کن.">
-<meta property="og:site_name" content="SEYDOON | صیدون">
+<meta name="description" content="آهنگ را در صیدون گوش بده و با کیفیت ۱۲۸ یا ۳۲۰ دانلود کن."><meta property="og:site_name" content="SEYDOON | صیدون">
 <meta property="og:type" content="music.song">
-<title>آهنگ | SEYDOON صیدون</title><style>
+<meta property="og:title" content="آهنگ | SEYDOON">
+<meta property="og:description" content="پخش و دانلود آهنگ در صیدون">
+<meta property="og:image" content=""><title>آهنگ | SEYDOON صیدون</title><style>
 *{box-sizing:border-box;margin:0;padding:0}
 
 :root{
@@ -309,6 +310,7 @@ h1{font-size:20px}
 </div></main><footer>
 SEYDOON | دنیای موسیقی
 </footer><script>
+
 const SUPABASE_URL="https://rgqggssodzovyvtcewqx.supabase.co";
 const SUPABASE_KEY="sb_publishable_KpA0tqIhebhJbvB0r-u7cg_Ka7OiHCF";
 const BUCKET="seydoon-files";
@@ -417,31 +419,22 @@ document.querySelector('meta[property="og:title"]').content=
 document.querySelector('meta[property="og:description"]').content=
 "پخش و دانلود آهنگ در صیدون.";
 
-if(cover){
 document.querySelector('meta[property="og:image"]').content=cover;
-}else{
-const meta=document.createElement("meta");
-meta.setAttribute("property","og:image");
-meta.content="";
-document.head.appendChild(meta);
-}
 
 songContent.className="card";
 
 songContent.innerHTML=`
 
-${cover?`
 <div class="cover-wrap">
+${cover?`
 <img class="cover"
 src="${escapeHTML(cover)}"
 alt="${escapeHTML(song.title||"کاور آهنگ")}"
-onerror="this.parentElement.style.display='none'">
-</div>
+onerror="this.parentElement.innerHTML='🎵';this.parentElement.style.display='flex';this.parentElement.style.alignItems='center';this.parentElement.style.justifyContent='center';this.parentElement.style.fontSize='60px'">
 `:`
-<div class="cover-wrap" style="display:flex;align-items:center;justify-content:center;font-size:65px;color:#087443">
-🎵
-</div>
+<div style="display:flex;align-items:center;justify-content:center;height:100%;font-size:65px;color:#087443">🎵</div>
 `}
+</div>
 
 <h1>${escapeHTML(song.title||"بدون نام")}</h1>
 
@@ -582,7 +575,6 @@ URL.revokeObjectURL(url);
 }catch(error){
 
 console.error("Download error:",error);
-
 alert("دانلود انجام نشد. لطفاً دوباره تلاش کن.");
 
 }finally{
@@ -615,7 +607,6 @@ await navigator.share(shareData);
 }else if(navigator.clipboard&&window.isSecureContext){
 
 await navigator.clipboard.writeText(shareData.url);
-
 alert("لینک آهنگ کپی شد.");
 
 }else{
@@ -698,7 +689,6 @@ console.error("Related songs error:",error);
 relatedSection.style.display="none";
 
 }
-
 }
 
 /* ساخت کارت مربعی */
