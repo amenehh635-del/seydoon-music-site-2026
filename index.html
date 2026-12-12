@@ -1,10 +1,12 @@
-<!DOCTYPE html><html lang="fa" dir="rtl">
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#087443">
 <meta name="description" content="صیدون؛ دنیای موسیقی، جست‌وجو، پخش و دانلود آهنگ">
-<title>SEYDOON | صیدون</title><style>
+<title>SEYDOON | صیدون</title>
+<style>
 *{box-sizing:border-box;margin:0;padding:0}
 
 :root{
@@ -163,29 +165,6 @@ background:#0009;
 border-radius:20px;
 padding:3px 6px;
 font-size:clamp(7px,1.8vw,10px);
-}
-
-.categories{
-display:flex;
-gap:8px;
-overflow-x:auto;
-padding-bottom:8px;
-}
-
-.cat{
-border:1px solid #d7e9dd;
-background:white;
-padding:10px 17px;
-border-radius:30px;
-white-space:nowrap;
-font-family:inherit;
-cursor:pointer;
-}
-
-.cat.active{
-background:var(--green);
-color:white;
-border-color:var(--green);
 }
 
 .song-card{
@@ -378,40 +357,54 @@ color:var(--muted);
 .actions button,.actions a{font-size:11px;padding:11px 5px}
 .song-card{padding:12px}
 }
-</style></head><body><header>
+</style>
+</head>
+<body>
+
+<header>
 <div class="top">
 <div class="logo">SEY<span>DOON</span></div>
 <div>صیدون 🎵</div>
-</div><div class="hero">
+</div>
+
+<div class="hero">
 <h1>دنیای موسیقی صیدون</h1>
 <p>آهنگ‌های مورد علاقه‌ات را پیدا کن، گوش بده و دانلود کن.</p>
-</div><div class="search">
+</div>
+
+<div class="search">
 <input id="searchInput" type="search" placeholder="نام آهنگ یا خواننده را جست‌وجو کن...">
 </div>
-</header><main><section id="latestSection" class="section">
+</header>
+
+<main>
+
+<section id="latestSection" class="section">
 <h2 class="section-title">🎵 جدیدترین آهنگ‌ها</h2>
 <div id="latestList" class="songs-grid"></div>
-</section><section id="popularSection" class="section">
+</section>
+
+<section id="popularSection" class="section">
 <h2 class="section-title">🔥 محبوب‌ترین آهنگ</h2>
 <div id="popularList"></div>
-</section><section id="categoriesSection" class="section">
-<h2 class="section-title">دسته‌بندی آهنگ‌ها</h2>
-<div class="categories">
-<button class="cat active" data-category="all">همه آهنگ‌ها</button>
-<button class="cat" data-category="ریمیکس">ریمیکس</button>
-<button class="cat" data-category="رپ">رپ</button>
-<button class="cat" data-category="راک">راک</button>
-<button class="cat" data-category="پاپ">پاپ</button>
-</div>
-</section><section id="otherSongsSection" class="section">
+</section>
+
+<section id="otherSongsSection" class="section">
 <h2 class="section-title" id="otherSongsTitle">🎧 سایر آهنگ‌ها</h2>
 <div id="otherSongsList" class="songs-grid"></div>
 <button id="loadMore" style="display:none">نمایش آهنگ‌های بیشتر</button>
-</section><div id="message"></div></main><footer>
+</section>
+
+<div id="message"></div>
+</main>
+
+<footer>
 SEYDOON | صیدون
 <br><br>
 دنیای موسیقی
-</footer><div class="modal" id="downloadModal">
+</footer>
+
+<div class="modal" id="downloadModal">
 <div class="modal-box">
 <h3>انتخاب کیفیت دانلود</h3>
 <button class="quality" id="quality128" onclick="selectQuality('128')">کیفیت ۱۲۸</button>
@@ -419,7 +412,9 @@ SEYDOON | صیدون
 <button class="confirm" onclick="confirmDownload()">تأیید و دانلود</button>
 <button class="quality cancel" onclick="closeModal()">انصراف</button>
 </div>
-</div><script>
+</div>
+
+<script>
 const SUPABASE_URL="https://rgqggssodzovyvtcewqx.supabase.co";
 const SUPABASE_KEY="sb_publishable_KpA0tqIhebhJbvB0r-u7cg_Ka7OiHCF";
 const BUCKET="seydoon-files";
@@ -430,7 +425,6 @@ const LATEST_COUNT=8;
 let songs=[];
 let latestSongs=[];
 let popularSong=null;
-let currentCategory="all";
 let selectedSong=null;
 let selectedQuality=null;
 let currentOffset=0;
@@ -471,10 +465,6 @@ params.set("select","id,title,artist,category,description,cover_url,audio128_url
 params.set("order","release_date.desc.nullslast,created_at.desc");
 params.set("limit",String(limit));
 params.set("offset",String(offset));
-
-if(options.category&&options.category!=="all"){
-params.set("category","eq."+options.category);
-}
 
 const search=searchInput.value.trim();
 
@@ -710,7 +700,7 @@ loading=false;
 }
 }
 
-/* جست‌وجو و دسته‌بندی */
+/* جست‌وجوی آهنگ‌ها */
 
 async function loadFilteredSongs(reset=false){
 if(loading)return;
@@ -732,7 +722,6 @@ loadMoreButton.textContent="در حال دریافت...";
 
 try{
 const result=await fetchSongs(currentOffset,PAGE_SIZE+1,{
-category:currentCategory,
 search:true
 });
 
@@ -774,7 +763,7 @@ loading=false;
 }
 }
 
-/* مدیریت جست‌وجو و دسته‌بندی */
+/* مدیریت جست‌وجو */
 
 function resetAndLoad(){
 requestNumber++;
@@ -782,7 +771,7 @@ loading=false;
 
 const search=searchInput.value.trim();
 
-if(currentCategory==="all"&&!search){
+if(!search){
 latestSection.style.display="block";
 popularSection.style.display="block";
 otherSongsTitle.textContent="🎧 سایر آهنگ‌ها";
@@ -790,23 +779,10 @@ loadHomeSongs(true);
 }else{
 latestSection.style.display="none";
 popularSection.style.display="none";
-
-otherSongsTitle.textContent=search
-?"🔎 نتایج جست‌وجو"
-:"🎵 آهنگ‌های "+currentCategory;
-
+otherSongsTitle.textContent="🔎 نتایج جست‌وجو";
 loadFilteredSongs(true);
 }
 }
-
-document.querySelectorAll(".cat").forEach(button=>{
-button.addEventListener("click",()=>{
-document.querySelectorAll(".cat").forEach(item=>item.classList.remove("active"));
-button.classList.add("active");
-currentCategory=button.dataset.category;
-resetAndLoad();
-});
-});
 
 searchInput.addEventListener("input",()=>{
 clearTimeout(searchTimer);
@@ -819,7 +795,7 @@ resetAndLoad();
 return;
 }
 
-if(currentCategory==="all"&&!searchInput.value.trim()){
+if(!searchInput.value.trim()){
 loadHomeSongs();
 }else{
 loadFilteredSongs();
@@ -984,5 +960,6 @@ message.textContent="بارگذاری آهنگ‌ها با مشکل روبه‌�
 
 startSite();
 
-</script></body>
+</script>
+</body>
 </html>
