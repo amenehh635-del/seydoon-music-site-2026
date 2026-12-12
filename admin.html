@@ -1,9 +1,12 @@
-<!DOCTYPE html><html lang="fa" dir="rtl">
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#087443">
-<title>مدیریت صیدون</title><style>
+<title>مدیریت صیدون</title>
+
+<style>
 *{box-sizing:border-box;margin:0;padding:0}
 
 :root{
@@ -56,7 +59,7 @@ margin-top:15px;
 font-weight:bold;
 }
 
-input,select,textarea{
+input,textarea{
 width:100%;
 padding:13px;
 border:1px solid #ddd;
@@ -68,7 +71,7 @@ background:white;
 
 textarea{min-height:85px;resize:vertical}
 
-input:focus,select:focus,textarea:focus{
+input:focus,textarea:focus{
 outline:none;
 border-color:var(--green);
 }
@@ -237,13 +240,22 @@ font-size:12px;
 line-height:1.9;
 margin-bottom:12px;
 }
-</style></head><body>
-<div class="container"><header>
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
 <h1>مدیریت صیدون</h1>
 <p>پنل اختصاصی مدیریت موسیقی SEYDOON</p>
 <button class="logout-btn hidden" id="logoutBtn">خروج از حساب</button>
-</header><div class="card" id="loginSection">
-<h2>ورود مدیر</h2><label>ایمیل</label>
+</header>
+
+<div class="card" id="loginSection">
+<h2>ورود مدیر</h2>
+
+<label>ایمیل</label>
 <input type="email" id="email" placeholder="ایمیل حساب مدیریت">
 
 <label>رمز عبور</label>
@@ -251,73 +263,107 @@ margin-bottom:12px;
 
 <button class="main-btn" id="loginBtn">ورود به پنل مدیریت</button>
 
-<div class="message" id="loginMessage"></div><p class="note">
+<div class="message" id="loginMessage"></div>
+
+<p class="note">
 این بخش فقط برای مدیر سایت است. اطلاعات ورود خودت را در اختیار دیگران قرار نده.
 </p>
-</div><div id="adminSection" class="hidden"><div class="card">
-<h2>ثبت آهنگ جدید</h2><form id="songForm"><label>نام آهنگ</label>
+</div>
+
+<div id="adminSection" class="hidden">
+
+<div class="card">
+<h2>ثبت آهنگ جدید</h2>
+
+<form id="songForm">
+
+<label>نام آهنگ</label>
 <input type="text" id="title" required placeholder="نام آهنگ">
 
 <label>نام خواننده</label>
 <input type="text" id="artist" required placeholder="نام خواننده">
 
-<label>دسته‌بندی آهنگ</label>
-<select id="category" required>
-
-<option value="">انتخاب دسته‌بندی</option>
-<option value="ریمیکس">ریمیکس</option>
-<option value="رپ">رپ</option>
-<option value="راک">راک</option>
-<option value="پاپ">پاپ</option>
-</select><label>تاریخ انتشار</label>
+<label>تاریخ انتشار</label>
 <input type="date" id="releaseDate">
 
 <label>توضیحات آهنگ</label>
+<textarea id="description" placeholder="توضیحات کوتاه درباره آهنگ"></textarea>
 
-<textarea id="description" placeholder="توضیحات کوتاه درباره آهنگ"></textarea><hr><h2>تصویر و فایل آهنگ</h2><label>تصویر کاور آهنگ</label>
+<hr>
+
+<h2>تصویر و فایل آهنگ</h2>
+
+<label>تصویر کاور آهنگ</label>
 <input type="file" id="cover" accept="image/*">
 
 <p class="note">حداکثر حجم عکس انتخابی: ۲ مگابایت.</p>
-<div id="coverInfo" class="file-info"></div><label>فایل آهنگ کیفیت ۱۲۸</label>
+<div id="coverInfo" class="file-info"></div>
+
+<label>فایل آهنگ کیفیت ۱۲۸</label>
 <input type="file" id="audio128" accept="audio/*">
 
-<p class="note">حداکثر حجم: ۵۰ مگابایت</p><label>فایل آهنگ کیفیت ۳۲۰</label>
+<p class="note">حداکثر حجم: ۵۰ مگابایت</p>
+
+<label>فایل آهنگ کیفیت ۳۲۰</label>
 <input type="file" id="audio320" accept="audio/*">
 
-<p class="note">حداکثر حجم: ۵۰ مگابایت</p><div class="progress-box" id="progressBox">
-<div class="progress-title" id="progressTitle">آماده‌سازی آپلود</div><div class="progress-track">
+<p class="note">حداکثر حجم: ۵۰ مگابایت</p>
+
+<div class="progress-box" id="progressBox">
+
+<div class="progress-title" id="progressTitle">آماده‌سازی آپلود</div>
+
+<div class="progress-track">
 <div class="progress-fill" id="progressFill"></div>
-</div><div class="progress-info">
+</div>
+
+<div class="progress-info">
 <span id="progressPercent">۰٪</span>
 <span id="progressSize">۰ مگابایت</span>
-</div><div class="progress-status" id="progressStatus"></div>
-</div><button type="submit" class="main-btn" id="saveBtn">
+</div>
+
+<div class="progress-status" id="progressStatus"></div>
+</div>
+
+<button type="submit" class="main-btn" id="saveBtn">
 ثبت آهنگ در صیدون
-</button><div class="message" id="uploadMessage"></div>
+</button>
+
+<div class="message" id="uploadMessage"></div>
+
 </form>
-</div><div class="card hidden" id="editSection">
-<h2>ویرایش آهنگ</h2><div class="edit-hint">
+</div>
+
+<div class="card hidden" id="editSection">
+
+<h2>ویرایش آهنگ</h2>
+
+<div class="edit-hint">
 اطلاعات فعلی آهنگ نمایش داده شده‌اند.
 اگر نمی‌خواهی فایلی عوض شود، قسمت مربوط به آن را خالی بگذار.
-</div><form id="editForm"><input type="hidden" id="editId"><label>نام آهنگ</label>
+</div>
+
+<form id="editForm">
+
+<input type="hidden" id="editId">
+
+<label>نام آهنگ</label>
 <input type="text" id="editTitle" required>
 
 <label>نام خواننده</label>
 <input type="text" id="editArtist" required>
 
-<label>دسته‌بندی</label>
-<select id="editCategory" required>
-
-<option value="ریمیکس">ریمیکس</option>
-<option value="رپ">رپ</option>
-<option value="راک">راک</option>
-<option value="پاپ">پاپ</option>
-</select><label>تاریخ انتشار</label>
+<label>تاریخ انتشار</label>
 <input type="date" id="editReleaseDate">
 
 <label>توضیحات</label>
+<textarea id="editDescription"></textarea>
 
-<textarea id="editDescription"></textarea><hr><h2>تعویض فایل‌ها (اختیاری)</h2><label>کاور جدید</label>
+<hr>
+
+<h2>تعویض فایل‌ها (اختیاری)</h2>
+
+<label>کاور جدید</label>
 <input type="file" id="editCover" accept="image/*">
 
 <label>فایل صوتی ۱۲۸ جدید</label>
@@ -329,17 +375,33 @@ margin-bottom:12px;
 <p class="note">
 فقط فایل‌هایی که انتخاب می‌کنی جایگزین می‌شوند.
 فایل‌های انتخاب‌نشده بدون تغییر باقی می‌مانند.
-</p><button type="submit" class="main-btn" id="editSaveBtn">
+</p>
+
+<button type="submit" class="main-btn" id="editSaveBtn">
 ذخیره تغییرات
-</button><button type="button" class="cancel-btn" id="cancelEditBtn">
+</button>
+
+<button type="button" class="cancel-btn" id="cancelEditBtn">
 انصراف از ویرایش
-</button><div class="message" id="editMessage"></div>
+</button>
+
+<div class="message" id="editMessage"></div>
+
 </form>
-</div><div class="card">
+</div>
+
+<div class="card">
 <h2>آهنگ‌های ثبت‌شده</h2>
 <div id="songList">در حال دریافت آهنگ‌ها...</div>
-</div></div>
-</div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="https://cdn.jsdelivr.net/npm/tus-js-client@4/dist/tus.min.js"></script><script>
+</div>
+
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/tus-js-client@4/dist/tus.min.js"></script>
+
+<script>
 const SUPABASE_URL = "https://rgqggssodzovyvtcewqx.supabase.co";
 const SUPABASE_KEY = "sb_publishable_KpA0tqIhebhJbvB0r-u7cg_Ka7OiHCF";
 const ADMIN_ID = "9eda5b5b-be11-4cbe-9881-f11dcfb431e2";
@@ -423,7 +485,6 @@ BUCKET + "/" +
 path.split("/").map(encodeURIComponent).join("/");
 }
 
-/* تبدیل آدرس فایل به مسیر داخل فضای ذخیره‌سازی */
 function getStoragePath(fileURL){
 
 if(!fileURL) return null;
@@ -447,14 +508,11 @@ const encodedPath = parsed.pathname.slice(prefix.length);
 return encodedPath.split("/").map(part=>decodeURIComponent(part)).join("/");
 
 }catch(error){
-
 return null;
-
 }
 
 }
 
-/* حذف فایل‌های داخل سطل صیدون */
 async function removeStorageFiles(urls){
 
 const paths = [...new Set(
@@ -469,14 +527,11 @@ const {error} = await client.storage
 .from(BUCKET)
 .remove(paths);
 
-if(error){
-throw error;
-}
+if(error) throw error;
 
 return {success:true,removed:paths.length};
 }
 
-/* بررسی فایل‌ها */
 function validateFiles(cover,audio128,audio320){
 
 if(cover){
@@ -516,7 +571,6 @@ throw new Error("حجم فایل کیفیت ۳۲۰ نباید بیشتر از ۵
 }
 }
 
-/* فشرده‌سازی تصویر کاور */
 function loadImage(file){
 
 return new Promise((resolve,reject)=>{
@@ -594,9 +648,9 @@ return new File(
 "cover-" + Date.now() + "." + extension,
 {type:type}
 );
+
 }
 
-/* آپلود با TUS */
 async function uploadWithTus(file,folder,accessToken){
 
 const path =
@@ -610,13 +664,9 @@ return new Promise((resolve,reject)=>{
 const upload = new tus.Upload(file,{
 
 endpoint:endpoint,
-
 retryDelays:[0,1000,3000,5000,10000,20000],
-
 chunkSize:CHUNK_SIZE,
-
 uploadDataDuringCreation:true,
-
 removeFingerprintOnSuccess:true,
 
 metadata:{
@@ -668,7 +718,6 @@ upload.start();
 });
 }
 
-/* گرفتن نشست معتبر مدیر */
 async function getAdminSession(){
 
 const {data:userData,error:userError} = await client.auth.getUser();
@@ -686,7 +735,6 @@ throw new Error("نشست ورود منقضی شده است. دوباره وار
 return data.session;
 }
 
-/* ورود */
 async function checkLogin(){
 
 const {data,error} = await client.auth.getSession();
@@ -779,7 +827,6 @@ showMessage(loginMessage,"از حساب خارج شدی.","success");
 
 });
 
-/* نمایش حجم کاور */
 $("cover").addEventListener("change",function(){
 
 const file = this.files[0];
@@ -790,14 +837,12 @@ $("coverInfo").textContent = file
 
 });
 
-/* ثبت آهنگ جدید */
 $("songForm").addEventListener("submit",async function(event){
 
 event.preventDefault();
 
 const title = $("title").value.trim();
 const artist = $("artist").value.trim();
-const category = $("category").value;
 const description = $("description").value.trim();
 const releaseDate = $("releaseDate").value;
 
@@ -874,7 +919,10 @@ const songData = {
 
 title:title,
 artist:artist,
-category:category,
+
+/* مقدار پیش‌فرض داخلی برای سازگاری با دیتابیس */
+category:"پاپ",
+
 description:description,
 
 cover_url:coverURL,
@@ -926,7 +974,6 @@ saveBtn.textContent = "ثبت آهنگ در صیدون";
 }
 });
 
-/* دریافت آهنگ‌ها */
 async function loadSongs(){
 
 const list = $("songList");
@@ -979,8 +1026,6 @@ onerror="this.style.display='none'"
 <p>
 خواننده: ${escapeHTML(song.artist)}
 <br>
-دسته‌بندی: ${escapeHTML(song.category)}
-<br>
 تعداد دانلود: ${Number(song.download_count) || 0}
 </p>
 
@@ -1014,7 +1059,6 @@ list.appendChild(div);
 
 }
 
-/* بازکردن فرم ویرایش */
 function openEdit(id){
 
 const song = songsCache.find(item=>String(item.id) === String(id));
@@ -1029,7 +1073,6 @@ currentEditingSong = song;
 $("editId").value = song.id;
 $("editTitle").value = song.title || "";
 $("editArtist").value = song.artist || "";
-$("editCategory").value = song.category || "پاپ";
 $("editDescription").value = song.description || "";
 $("editReleaseDate").value = song.release_date || "";
 
@@ -1048,7 +1091,6 @@ block:"start"
 
 }
 
-/* انصراف از ویرایش */
 $("cancelEditBtn").addEventListener("click",function(){
 
 editSection.classList.add("hidden");
@@ -1058,7 +1100,6 @@ hideMessage(editMessage);
 
 });
 
-/* ذخیره ویرایش */
 $("editForm").addEventListener("submit",async function(event){
 
 event.preventDefault();
@@ -1095,7 +1136,6 @@ const updatedData = {
 
 title:$("editTitle").value.trim(),
 artist:$("editArtist").value.trim(),
-category:$("editCategory").value,
 description:$("editDescription").value.trim(),
 release_date:$("editReleaseDate").value || null
 
@@ -1205,7 +1245,6 @@ button.textContent = "ذخیره تغییرات";
 }
 });
 
-/* حذف آهنگ */
 async function deleteSong(id){
 
 const song = songsCache.find(item=>String(item.id) === String(id));
@@ -1276,8 +1315,8 @@ console.error(error);
 }
 }
 
-/* شروع */
 checkLogin();
 
-</script></body>
+</script>
+</body>
   </html>
