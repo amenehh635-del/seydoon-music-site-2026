@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://amenehh635-del.github.io/seydoon-music-site-2026/sitemap.xml
